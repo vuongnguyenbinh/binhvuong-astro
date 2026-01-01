@@ -1,0 +1,28 @@
+{
+  "vibery_kits": {
+    "astro-production": {
+      "version": "1.0.0",
+      "installedAt": "2026-01-01T23:39:28.283105",
+      "files": [
+        {
+          "path": "astro-expert.md",
+          "checksum": "23c22b0c7840b8a0",
+          "ownership": "kit",
+          "kit": "astro-production"
+        },
+        {
+          "path": "lighthouse-audit.md",
+          "checksum": "9c645846d4aafe2a",
+          "ownership": "kit",
+          "kit": "astro-production"
+        },
+        {
+          "path": "astro-build.md",
+          "checksum": "cbf9606ba87a22e5",
+          "ownership": "kit",
+          "kit": "astro-production"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1272 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cách xây dựng chiến lược SEO hiệu quả trong năm 2025 với AI - Bình Vương</title>
+    <meta name="description"
+        content="Hướng dẫn chi tiết về cách kết hợp AI tools vào quy trình SEO để tăng traffic organic một cách bền vững.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'bv-red': { DEFAULT: '#DA251D', hover: '#EF4444', light: '#FEF2F2' },
+                        'charcoal': { DEFAULT: '#1E1E2A', light: '#27272A' }
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui'] },
+                    typography: {
+                        DEFAULT: {
+                            css: {
+                                maxWidth: 'none',
+                                color: 'inherit',
+                                a: { color: '#DA251D', textDecoration: 'underline' },
+                                h2: { marginTop: '2em', marginBottom: '1em' },
+                                h3: { marginTop: '1.5em', marginBottom: '0.75em' },
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: #1E1E2A;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 4px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #374151;
+        }
+
+        /* Backgrounds */
+        .bg-gradient-hero {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+        }
+
+        .dark .bg-gradient-hero {
+            background: linear-gradient(180deg, #1E1E2A 0%, #27272A 100%);
+        }
+
+        .bg-section-alt {
+            background: #F8FAFC;
+        }
+
+        .dark .bg-section-alt {
+            background: #27272A;
+        }
+
+        /* Glow effects */
+        .btn-glow {
+            box-shadow: 0 4px 14px rgba(218, 37, 29, 0.25);
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 6px 20px rgba(218, 37, 29, 0.35);
+        }
+
+        /* Reading progress bar */
+        .reading-progress {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            height: 3px;
+            background: #DA251D;
+            z-index: 100;
+            transition: width 0.1s;
+        }
+
+        @media (min-width: 1024px) {
+            .reading-progress {
+                top: 80px;
+            }
+        }
+
+        /* TOC styles */
+        .toc-link {
+            border-left: 2px solid transparent;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            border-color: #DA251D;
+            color: #DA251D;
+        }
+
+        /* Prose styles */
+        .prose h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .prose h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .prose p {
+            margin-bottom: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .prose ul,
+        .prose ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.5rem;
+        }
+
+        .prose li {
+            margin-bottom: 0.5rem;
+            line-height: 1.7;
+        }
+
+        .prose blockquote {
+            border-left: 4px solid #DA251D;
+            padding-left: 1rem;
+            font-style: italic;
+            margin: 1.5rem 0;
+            background: rgba(218, 37, 29, 0.05);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .prose code {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+
+        .dark .prose code {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .prose pre {
+            background: #1E1E2A;
+            color: #e5e7eb;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .prose img {
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .prose a {
+            color: #DA251D;
+            text-decoration: underline;
+        }
+
+        .prose a:hover {
+            color: #EF4444;
+        }
+
+        /* Callout boxes */
+        .callout {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .callout-info {
+            background: #EFF6FF;
+            border-left: 4px solid #3B82F6;
+        }
+
+        .dark .callout-info {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .callout-warning {
+            background: #FEF3C7;
+            border-left: 4px solid #F59E0B;
+        }
+
+        .dark .callout-warning {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .callout-tip {
+            background: #D1FAE5;
+            border-left: 4px solid #10B981;
+        }
+
+        .dark .callout-tip {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        /* Hide scrollbar for TOC */
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-white dark:bg-charcoal text-gray-900 dark:text-white font-sans antialiased">
+
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress" id="readingProgress" style="width: 0%"></div>
+
+    <!-- ========== HEADER (Same as Homepage) ========== -->
+    <header
+        class="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-charcoal/80 border-b border-gray-200 dark:border-white/5"
+        x-data="{ mobileMenuOpen: false, searchOpen: false }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="/" class="flex items-center gap-3">
+                    <img src="https://binhvuong.vn/wp-content/uploads/2025/10/BinhvuongAImarketingdedang.webp"
+                        alt="Bình Vương Logo" class="h-10 w-auto">
+                    <span
+                        class="font-bold text-xl tracking-tight ml-2 text-gray-900 dark:text-white hidden sm:block">Binh
+                        Vuong <span class="text-bv-red">AI marketing</span></span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="/"
+                        class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-bv-red transition-colors">Trang
+                        chủ</a>
+
+                    <!-- Khóa học Dropdown -->
+                    <div class="relative group">
+                        <button
+                            class="flex items-center gap-1 text-sm font-medium text-gray-600 dark:text-gray-300 group-hover:text-bv-red transition-colors py-6">
+                            Khóa học
+                            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div
+                            class="absolute top-full left-0 w-64 bg-white dark:bg-charcoal border border-gray-200 dark:border-white/10 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 p-2">
+                            <a href="/courses.html"
+                                class="block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5">
+                                <div class="font-semibold text-gray-900 dark:text-white mb-1">AI Marketing Thực Chiến
+                                </div>
+                                <div class="text-xs text-gray-500">Làm chủ AI trong 30 ngày</div>
+                            </a>
+                            <a href="/courses.html"
+                                class="block px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5">
+                                <div class="font-semibold text-gray-900 dark:text-white mb-1">Automation Masterclass
+                                </div>
+                                <div class="text-xs text-gray-500">Xây dựng hệ thống tự động</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Blog Mega Menu -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-1 text-sm font-medium text-bv-red transition-colors py-6">
+                            Blog
+                            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div
+                            class="absolute top-full left-1/2 -translate-x-1/2 w-[1000px] bg-white dark:bg-charcoal border border-gray-200 dark:border-white/10 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 p-6 grid grid-cols-4 gap-8">
+                            <!-- Column 1: Categories -->
+                            <div>
+                                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Chuyên mục
+                                </h3>
+                                <ul class="space-y-3">
+                                    <li><a href="/category.html"
+                                            class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-bv-red transition-colors"><span
+                                                class="text-purple-500">⚡</span> AI & Automation</a></li>
+                                    <li><a href="/category.html"
+                                            class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-bv-red transition-colors"><span
+                                                class="text-blue-500">📈</span> Marketing</a></li>
+                                    <li><a href="/category.html"
+                                            class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-bv-red transition-colors"><span
+                                                class="text-green-500">✍️</span> Content</a></li>
+                                    <li><a href="/category.html"
+                                            class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-bv-red transition-colors"><span
+                                                class="text-gray-500">🏢</span> Quản lý & Vận hành</a></li>
+                                    <li><a href="/category.html"
+                                            class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-bv-red transition-colors"><span
+                                                class="text-yellow-500">🎯</span> Deep Work</a></li>
+                                    <li><a href="/category.html"
+                                            class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-bv-red transition-colors"><span
+                                                class="text-orange-500">📖</span> Reviews Sách</a></li>
+                                </ul>
+                                <a href="/category.html"
+                                    class="inline-block mt-4 text-xs font-semibold text-bv-red hover:underline">Xem tất
+                                    cả →</a>
+                            </div>
+                            <!-- Column 2: Content Hubs -->
+                            <div>
+                                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Content Hubs
+                                </h3>
+                                <ul class="space-y-4">
+                                    <li>
+                                        <a href="/hub.html" class="group/hub block">
+                                            <div
+                                                class="font-semibold text-gray-900 dark:text-white group-hover/hub:text-bv-red transition-colors">
+                                                🤖 AI Marketing Fundamentals</div>
+                                            <div class="text-xs text-gray-500">Lộ trình từ cơ bản đến nâng cao</div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/hub.html" class="group/hub block">
+                                            <div
+                                                class="font-semibold text-gray-900 dark:text-white group-hover/hub:text-bv-red transition-colors">
+                                                🔄 Automation Playbook</div>
+                                            <div class="text-xs text-gray-500">Tự động hóa quy trình doanh nghiệp</div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/hub.html" class="group/hub block">
+                                            <div
+                                                class="font-semibold text-gray-900 dark:text-white group-hover/hub:text-bv-red transition-colors">
+                                                🧘 Deep Work System</div>
+                                            <div class="text-xs text-gray-500">Xây dựng thói quen làm việc sâu</div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- Column 3: Featured Post -->
+                            <div>
+                                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Bài viết mới
+                                </h3>
+                                <a href="/single-post.html" class="group/post block">
+                                    <div
+                                        class="aspect-video rounded-lg overflow-hidden mb-3 border border-gray-200 dark:border-white/10">
+                                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&q=80"
+                                            class="w-full h-full object-cover group-hover/post:scale-105 transition-transform duration-500">
+                                    </div>
+                                    <h4
+                                        class="font-bold text-gray-900 dark:text-white text-sm mb-1 group-hover/post:text-bv-red transition-colors">
+                                        Cách xây dựng chiến lược SEO hiệu quả trong năm 2025 với AI</h4>
+                                    <span class="text-xs text-bv-red font-medium">Đọc ngay →</span>
+                                </a>
+                            </div>
+                            <!-- Column 4: Content Preview (NEW) -->
+                            <div class="bg-gray-50 dark:bg-white/5 rounded-xl p-4 flex flex-col">
+                                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Nội dung nổi
+                                    bật</h3>
+                                <div class="relative aspect-[4/3] rounded-lg overflow-hidden mb-3">
+                                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80"
+                                        class="w-full h-full object-cover">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-3">
+                                        <p class="text-white text-xs font-medium">Khám phá cách AI thay đổi Marketing
+                                        </p>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mb-3 flex-1">
+                                    Tìm hiểu các chiến lược mới nhất để áp dụng AI vào công việc hàng ngày của bạn.
+                                </p>
+                                <a href="/category.html" class="text-xs font-bold text-bv-red hover:underline">Khám phá
+                                    ngay →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI & Tools Mega Menu -->
+                    <div class="relative group">
+                        <button
+                            class="flex items-center gap-1 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-bv-red transition-colors py-6">
+                            AI & Tools
+                            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div
+                            class="absolute top-full left-1/2 -translate-x-1/2 w-[1000px] bg-white dark:bg-charcoal border border-gray-200 dark:border-white/10 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 p-6 grid grid-cols-4 gap-8">
+                            <!-- Column 1: Extensions -->
+                            <div>
+                                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">🔌 Extensions
+                                </h3>
+                                <ul class="space-y-4">
+                                    <li>
+                                        <a href="/tools.html" class="group/tool block">
+                                            <div
+                                                class="font-semibold text-gray-900 dark:text-white group-hover/tool:text-bv-red transition-colors">
+                                                Focus to Notion</div>
+                                            <div class="text-xs text-gray-500">Quản lý task • Free</div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/tools.html" class="group/tool block">
+                                            <div
+                                                class="font-semibold text-gray-900 dark:text-white group-hover/tool:text-bv-red transition-colors">
+                                                Focus to GGSheet</div>
+                                            <div class="text-xs text-gray-500">Sync dữ liệu • Free</div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/tools.html" class="group/tool block">
+                                            <div
+                                                class="font-semibold text-gray-900 dark:text-white group-hover/tool:text-bv-red transition-colors">
+                                                Webhook to n8n</div>
+                                            <div class="text-xs text-gray-500">Automation • Free</div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- Column 2: Business Tools -->
+                            <div>
+                                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">💼 Business
+                                    Tools</h3>
+                                <ul class="space-y-4">
+                                    <li>
+                                        <a href="/tools.html" class="group/tool block">
+                                            <div
+                                                class="font-semibold text-gray-900 dark:text-white group-hover/tool:text-bv-red transition-colors">
+                                                MiniCRM Phòng Khám</div>
+                                            <div class="text-xs text-gray-500">Quản lý bệnh nhân • 99k/mo</div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="/tools.html" class="group/tool block">
+                                            <div
+                                                class="font-semibold text-gray-900 dark:text-white group-hover/tool:text-bv-red transition-colors">
+                                                MiniCRM Bất Động Sản</div>
+                                            <div class="text-xs text-gray-500">Quản lý lead • 99k/mo</div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- Column 3: SEO Tools -->
+                            <div>
+                                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">🔍 SEO Tools
+                                </h3>
+                                <ul class="space-y-4">
+                                    <li>
+                                        <a href="/tools.html" class="group/tool block">
+                                            <div
+                                                class="font-semibold text-gray-900 dark:text-white group-hover/tool:text-bv-red transition-colors">
+                                                SEO Checker</div>
+                                            <div class="text-xs text-gray-500">Audit website • Free</div>
+                                        </a>
+                                    </li>
+                                </ul>
+                                <a href="/tools.html"
+                                    class="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-gray-100 dark:bg-white/5 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-bv-red hover:text-white transition-colors">
+                                    Xem tất cả công cụ →
+                                </a>
+                            </div>
+                            <!-- Column 4: Content Preview (NEW) -->
+                            <div class="bg-gray-50 dark:bg-white/5 rounded-xl p-4 flex flex-col">
+                                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Công cụ nổi
+                                    bật</h3>
+                                <div class="relative aspect-[4/3] rounded-lg overflow-hidden mb-3">
+                                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80"
+                                        class="w-full h-full object-cover">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-3">
+                                        <p class="text-white text-xs font-medium">Tự động hóa với n8n</p>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mb-3 flex-1">
+                                    Tiết kiệm 20 giờ mỗi tuần với các workflow tự động hóa đơn giản.
+                                </p>
+                                <a href="/tools.html" class="text-xs font-bold text-bv-red hover:underline">Xem hướng
+                                    dẫn →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="/ve-toi.html"
+                        class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-bv-red transition-colors">Về
+                        tôi</a>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="flex items-center gap-3">
+                    <!-- Search Bar -->
+                    <div
+                        class="hidden md:flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg">
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" placeholder="Tìm kiếm..."
+                            class="bg-transparent border-none outline-none text-sm w-32 lg:w-40 text-gray-700 dark:text-gray-300 placeholder-gray-400">
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="document.documentElement.classList.toggle('dark')"
+                        class="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:text-bv-red transition-colors">
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
+                    <!-- CTA -->
+                    <a href="/#newsletter"
+                        class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-bv-red hover:bg-bv-red-hover text-white text-sm font-semibold rounded-lg transition-all btn-glow">
+                        📧 Đăng ký
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button @click="mobileMenuOpen = !mobileMenuOpen"
+                        class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400">
+                        <svg x-show="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg x-show="mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-2"
+            class="lg:hidden absolute top-full left-0 w-full bg-white dark:bg-charcoal border-b border-gray-200 dark:border-white/10 shadow-xl max-h-[80vh] overflow-y-auto">
+            <div class="px-4 py-6 space-y-6">
+                <!-- Mobile Nav Items -->
+                <div class="space-y-4">
+                    <a href="/" class="block text-base font-medium text-gray-900 dark:text-white">Trang chủ</a>
+
+                    <!-- Mobile Khóa học -->
+                    <div x-data="{ open: false }">
+                        <button @click="open = !open"
+                            class="flex items-center justify-between w-full text-base font-medium text-gray-900 dark:text-white">
+                            Khóa học
+                            <svg class="w-4 h-4 transition-transform" :class="{'rotate-180': open}" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div x-show="open" class="mt-3 pl-4 space-y-3 border-l-2 border-gray-100 dark:border-white/5">
+                            <a href="/courses.html" class="block text-sm text-gray-600 dark:text-gray-400">AI Marketing
+                                Thực Chiến</a>
+                            <a href="/courses.html" class="block text-sm text-gray-600 dark:text-gray-400">Automation
+                                Masterclass</a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Blog -->
+                    <div x-data="{ open: false }">
+                        <button @click="open = !open"
+                            class="flex items-center justify-between w-full text-base font-medium text-gray-900 dark:text-white">
+                            Blog
+                            <svg class="w-4 h-4 transition-transform" :class="{'rotate-180': open}" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div x-show="open" class="mt-3 pl-4 space-y-4 border-l-2 border-gray-100 dark:border-white/5">
+                            <div>
+                                <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Chuyên mục
+                                </div>
+                                <div class="space-y-2">
+                                    <a href="/category.html" class="block text-sm text-gray-600 dark:text-gray-400">AI &
+                                        Automation</a>
+                                    <a href="/category.html"
+                                        class="block text-sm text-gray-600 dark:text-gray-400">Marketing</a>
+                                    <a href="/category.html"
+                                        class="block text-sm text-gray-600 dark:text-gray-400">Content</a>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Content Hubs
+                                </div>
+                                <div class="space-y-2">
+                                    <a href="/hub.html" class="block text-sm text-gray-600 dark:text-gray-400">AI
+                                        Marketing Fundamentals</a>
+                                    <a href="/hub.html"
+                                        class="block text-sm text-gray-600 dark:text-gray-400">Automation Playbook</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile AI & Tools -->
+                    <div x-data="{ open: false }">
+                        <button @click="open = !open"
+                            class="flex items-center justify-between w-full text-base font-medium text-gray-900 dark:text-white">
+                            AI & Tools
+                            <svg class="w-4 h-4 transition-transform" :class="{'rotate-180': open}" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div x-show="open" class="mt-3 pl-4 space-y-4 border-l-2 border-gray-100 dark:border-white/5">
+                            <div>
+                                <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Extensions
+                                </div>
+                                <div class="space-y-2">
+                                    <a href="/tools.html" class="block text-sm text-gray-600 dark:text-gray-400">Focus
+                                        to Notion</a>
+                                    <a href="/tools.html" class="block text-sm text-gray-600 dark:text-gray-400">Focus
+                                        to GGSheet</a>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Business
+                                    Tools</div>
+                                <div class="space-y-2">
+                                    <a href="/tools.html"
+                                        class="block text-sm text-gray-600 dark:text-gray-400">MiniCRM</a>
+                                    <a href="/tools.html" class="block text-sm text-gray-600 dark:text-gray-400">SEO
+                                        Checker</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="/ve-toi.html" class="block text-base font-medium text-gray-900 dark:text-white">Về tôi</a>
+                </div>
+
+                <!-- Mobile Actions -->
+                <div class="pt-6 border-t border-gray-100 dark:border-white/5 space-y-4">
+                    <form class="relative">
+                        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" placeholder="Tìm kiếm..."
+                            class="w-full pl-10 pr-4 py-3 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl text-sm focus:outline-none focus:border-bv-red">
+                    </form>
+                    <a href="#newsletter"
+                        class="flex items-center justify-center gap-2 w-full px-5 py-3 bg-bv-red text-white font-semibold rounded-xl btn-glow">
+                        📧 Đăng ký nhận tin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== BREADCRUMB ========== -->
+    <div class="bg-gray-50 dark:bg-charcoal-light border-b border-gray-200 dark:border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <nav class="flex items-center gap-2 text-sm">
+                <a href="/" class="text-gray-500 hover:text-bv-red transition-colors">Trang chủ</a>
+                <span class="text-gray-400">/</span>
+                <a href="/blog/" class="text-gray-500 hover:text-bv-red transition-colors">Blog</a>
+                <span class="text-gray-400">/</span>
+                <a href="/blog/ai-automation/" class="text-gray-500 hover:text-bv-red transition-colors">AI &
+                    Automation</a>
+                <span class="text-gray-400">/</span>
+                <span class="text-gray-700 dark:text-gray-300 truncate max-w-[200px]">Chiến lược SEO 2025</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12">
+
+            <!-- LEFT SIDEBAR: TOC (Desktop) -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-28">
+                    <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Mục lục</div>
+                    <nav class="space-y-1 text-sm hide-scrollbar max-h-[60vh] overflow-y-auto">
+                        <a href="#gioi-thieu"
+                            class="toc-link block py-2 pl-3 text-gray-600 dark:text-gray-400 hover:text-bv-red transition-colors">Giới
+                            thiệu</a>
+                        <a href="#ai-va-seo"
+                            class="toc-link block py-2 pl-3 text-gray-600 dark:text-gray-400 hover:text-bv-red transition-colors">AI
+                            và SEO: Mối quan hệ</a>
+                        <a href="#cong-cu"
+                            class="toc-link block py-2 pl-3 text-gray-600 dark:text-gray-400 hover:text-bv-red transition-colors">Công
+                            cụ AI cho SEO</a>
+                        <a href="#chien-luoc"
+                            class="toc-link block py-2 pl-3 text-gray-600 dark:text-gray-400 hover:text-bv-red transition-colors">Chiến
+                            lược triển khai</a>
+                        <a href="#case-study"
+                            class="toc-link block py-2 pl-3 text-gray-600 dark:text-gray-400 hover:text-bv-red transition-colors">Case
+                            Study thực tế</a>
+                        <a href="#ket-luan"
+                            class="toc-link block py-2 pl-3 text-gray-600 dark:text-gray-400 hover:text-bv-red transition-colors">Kết
+                            luận</a>
+                    </nav>
+
+                    <!-- Share buttons -->
+                    <div class="mt-8 pt-6 border-t border-gray-200 dark:border-white/10">
+                        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">Chia sẻ</div>
+                        <div class="flex gap-2">
+                            <!-- Facebook -->
+                            <a href="#"
+                                class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:border-blue-600 transition-colors">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                </svg>
+                            </a>
+                            <!-- Zalo -->
+                            <a href="#"
+                                class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-500 hover:text-blue-500 hover:border-blue-500 transition-colors">
+                                <span class="font-bold text-xs">Zalo</span>
+                            </a>
+                            <!-- LinkedIn -->
+                            <a href="#"
+                                class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-500 hover:text-blue-700 hover:border-blue-700 transition-colors">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                            </a>
+                            <!-- Copy Link -->
+                            <button onclick="navigator.clipboard.writeText(window.location.href)"
+                                class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-500 hover:text-bv-red hover:border-bv-red transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN ARTICLE -->
+            <article class="lg:col-span-6">
+                <!-- Article Header -->
+                <header class="mb-8">
+                    <!-- Category & Reading time -->
+                    <div class="flex items-center gap-3 mb-4">
+                        <a href="/blog/ai-automation/"
+                            class="px-3 py-1 bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-semibold rounded-full hover:bg-purple-500/20 transition-colors">AI
+                            & Automation</a>
+                        <span class="text-sm text-gray-500">15 phút đọc</span>
+                        <span class="text-sm text-gray-500">•</span>
+                        <span class="text-sm text-gray-500">30/12/2025</span>
+                    </div>
+
+                    <!-- Title -->
+                    <h1 class="text-3xl lg:text-4xl font-extrabold leading-tight mb-6">
+                        Cách xây dựng chiến lược SEO hiệu quả trong năm 2025 với sự trợ giúp của AI
+                    </h1>
+
+                    <!-- Excerpt -->
+                    <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                        Hướng dẫn chi tiết về cách kết hợp AI tools vào quy trình SEO để tăng traffic organic một cách
+                        bền vững. Từ nghiên cứu keyword đến tối ưu content với ChatGPT, Claude và các công cụ AI khác.
+                    </p>
+
+                    <!-- Featured Image -->
+                    <figure class="mb-8">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80"
+                            alt="AI Marketing" class="w-full rounded-2xl shadow-lg">
+                        <figcaption class="text-center text-sm text-gray-500 mt-3">AI đang thay đổi cách chúng ta làm
+                            SEO</figcaption>
+                    </figure>
+                </header>
+
+                <!-- Article Body -->
+                <div class="prose prose-lg max-w-none text-gray-700 dark:text-gray-300">
+
+                    <h2 id="gioi-thieu">Giới thiệu</h2>
+                    <p>
+                        Năm 2025 đánh dấu một bước ngoặt quan trọng trong ngành SEO. Với sự phát triển mạnh mẽ của AI,
+                        cách chúng ta tiếp cận tối ưu hóa công cụ tìm kiếm đã thay đổi hoàn toàn. Bài viết này sẽ hướng
+                        dẫn bạn cách tận dụng AI để xây dựng chiến lược SEO hiệu quả.
+                    </p>
+
+                    <div class="callout callout-info">
+                        <strong>💡 Lưu ý:</strong> Bài viết này dựa trên kinh nghiệm thực chiến từ việc quản lý 2,000+
+                        landing pages với 10,000 lượt truy cập mỗi ngày tại ODigital Agency.
+                    </div>
+
+                    <h2 id="ai-va-seo">AI và SEO: Mối quan hệ cộng sinh</h2>
+                    <p>
+                        AI không phải là công cụ thay thế SEO specialist, mà là trợ thủ đắc lực giúp tăng năng suất và
+                        chất lượng công việc. Dưới đây là những lĩnh vực AI có thể hỗ trợ:
+                    </p>
+                    <ul>
+                        <li><strong>Keyword Research:</strong> Phân tích và gợi ý từ khóa dựa trên intent</li>
+                        <li><strong>Content Creation:</strong> Tạo outline, viết draft, và optimize content</li>
+                        <li><strong>Technical SEO:</strong> Audit website và đề xuất cải thiện</li>
+                        <li><strong>Link Building:</strong> Tìm kiếm cơ hội và outreach templates</li>
+                    </ul>
+
+                    <blockquote>
+                        "AI giúp tôi tiết kiệm 60% thời gian làm keyword research. Thay vì mất 2 ngày, giờ chỉ cần 3-4
+                        tiếng." — Kinh nghiệm thực tế tại ODigital
+                    </blockquote>
+
+                    <h2 id="cong-cu">Công cụ AI cho SEO năm 2025</h2>
+                    <p>
+                        Dưới đây là danh sách các công cụ AI tôi sử dụng hàng ngày:
+                    </p>
+
+                    <h3>1. ChatGPT / Claude</h3>
+                    <p>
+                        Hai công cụ AI đa năng nhất hiện nay. Tôi sử dụng chúng cho việc:
+                    </p>
+                    <ul>
+                        <li>Brainstorm content ideas</li>
+                        <li>Viết meta descriptions hàng loạt</li>
+                        <li>Tạo FAQ schemas</li>
+                        <li>Phân tích competitor content</li>
+                    </ul>
+
+                    <div class="callout callout-tip">
+                        <strong>✅ Pro tip:</strong> Sử dụng custom instructions để "train" AI hiểu tone of voice và
+                        industry knowledge của bạn.
+                    </div>
+
+                    <h3>2. Surfer SEO</h3>
+                    <p>
+                        Công cụ content optimization với AI integration. Giúp đảm bảo content đáp ứng đủ các yếu tố
+                        on-page SEO.
+                    </p>
+
+                    <h3>3. Jasper AI</h3>
+                    <p>
+                        Tốt cho việc tạo content marketing at scale, đặc biệt là blog posts và social media content.
+                    </p>
+
+                    <figure class="my-8">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000&q=80"
+                            alt="SEO Analytics Dashboard" class="w-full rounded-xl">
+                        <figcaption class="text-center text-sm text-gray-500 mt-3">Dashboard theo dõi hiệu quả SEO
+                        </figcaption>
+                    </figure>
+
+                    <h2 id="chien-luoc">Chiến lược triển khai 5 bước</h2>
+
+                    <h3>Bước 1: Audit hiện trạng</h3>
+                    <p>
+                        Trước khi bắt đầu, bạn cần hiểu rõ tình trạng SEO hiện tại của website. Sử dụng các công cụ như:
+                    </p>
+                    <ul>
+                        <li>Google Search Console</li>
+                        <li>Screaming Frog</li>
+                        <li>Ahrefs / SEMrush</li>
+                    </ul>
+
+                    <h3>Bước 2: Xác định mục tiêu</h3>
+                    <p>
+                        Đặt mục tiêu SMART: Specific, Measurable, Achievable, Relevant, Time-bound. Ví dụ: "Tăng 50%
+                        organic traffic trong 6 tháng".
+                    </p>
+
+                    <h3>Bước 3: Keyword mapping</h3>
+                    <p>
+                        Sử dụng AI để cluster keywords theo intent và map với content pillars. Đây là lúc ChatGPT phát
+                        huy tác dụng.
+                    </p>
+
+                    <pre><code>Prompt mẫu:
+"Phân loại 50 keywords sau theo search intent 
+(informational/transactional/navigational) 
+và nhóm theo topic cluster. Output dạng table."</code></pre>
+
+                    <h3>Bước 4: Content production</h3>
+                    <p>
+                        Tạo content calendar và sản xuất content với sự hỗ trợ của AI. Lưu ý: AI chỉ là draft, bạn vẫn
+                        cần edit và thêm expertise.
+                    </p>
+
+                    <div class="callout callout-warning">
+                        <strong>⚠️ Cảnh báo:</strong> Không copy nguyên văn content từ AI. Google có thể phát hiện và
+                        penalize. Luôn thêm unique value và fact-check.
+                    </div>
+
+                    <h3>Bước 5: Monitor và optimize</h3>
+                    <p>
+                        SEO là marathon, không phải sprint. Theo dõi metrics hàng tuần và điều chỉnh chiến lược dựa trên
+                        data.
+                    </p>
+
+                    <h2 id="case-study">Case Study: Tăng 200% organic traffic trong 3 tháng</h2>
+                    <p>
+                        Đây là case study thực tế từ một khách hàng trong ngành y tế:
+                    </p>
+
+                    <div class="bg-gray-50 dark:bg-charcoal-light rounded-xl p-6 my-6">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-bold text-green-500">+200%</div>
+                                <div class="text-sm text-gray-500">Traffic tăng</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-blue-500">150+</div>
+                                <div class="text-sm text-gray-500">Keywords top 10</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-purple-500">3x</div>
+                                <div class="text-sm text-gray-500">Leads tăng</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-orange-500">-40%</div>
+                                <div class="text-sm text-gray-500">Chi phí/lead</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>
+                        Chiến lược áp dụng bao gồm: Content hub về các dịch vụ y tế, AI-powered FAQ sections, và
+                        technical SEO optimization.
+                    </p>
+
+                    <h2 id="ket-luan">Kết luận</h2>
+                    <p>
+                        AI đang và sẽ tiếp tục thay đổi cách chúng ta làm SEO. Những người biết tận dụng công nghệ này
+                        sẽ có lợi thế cạnh tranh đáng kể. Tuy nhiên, hãy nhớ rằng AI chỉ là công cụ — expertise và
+                        strategy vẫn đến từ con người.
+                    </p>
+                    <p>
+                        Bắt đầu với những bước nhỏ: thử nghiệm AI trong keyword research hoặc content outlining. Dần dần
+                        mở rộng scope khi đã quen với workflow mới.
+                    </p>
+
+                    <div class="callout callout-tip">
+                        <strong>🎁 Bonus:</strong> Tải miễn phí template "AI SEO Workflow" trong <a href="/#ebook">Ebook
+                            AI Marketing 2026</a> của tôi.
+                    </div>
+                </div>
+
+                <!-- Tags -->
+                <div class="mt-12 pt-8 border-t border-gray-200 dark:border-white/10">
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-sm text-gray-500 mr-2">Tags:</span>
+                        <a href="/tag/seo/"
+                            class="px-3 py-1 bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 text-sm rounded-full hover:bg-bv-red hover:text-white transition-colors">SEO</a>
+                        <a href="/tag/ai/"
+                            class="px-3 py-1 bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 text-sm rounded-full hover:bg-bv-red hover:text-white transition-colors">AI</a>
+                        <a href="/tag/marketing/"
+                            class="px-3 py-1 bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 text-sm rounded-full hover:bg-bv-red hover:text-white transition-colors">Marketing</a>
+                        <a href="/tag/automation/"
+                            class="px-3 py-1 bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 text-sm rounded-full hover:bg-bv-red hover:text-white transition-colors">Automation</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Share -->
+                <div class="lg:hidden mt-8 pt-8 border-t border-gray-200 dark:border-white/10">
+                    <div class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">Chia sẻ bài viết</div>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="flex-1 py-3 bg-blue-600 text-white text-center text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors">Facebook</a>
+                        <a href="#"
+                            class="flex-1 py-3 bg-sky-500 text-white text-center text-sm font-medium rounded-lg hover:bg-sky-600 transition-colors">Twitter</a>
+                        <a href="#"
+                            class="flex-1 py-3 bg-blue-700 text-white text-center text-sm font-medium rounded-lg hover:bg-blue-800 transition-colors">LinkedIn</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="lg:col-span-3">
+                <div class="sticky top-28 space-y-8">
+
+                    <!-- Newsletter CTA -->
+                    <div class="bg-gradient-to-br from-bv-red to-orange-500 rounded-2xl p-6 text-white">
+                        <div class="text-2xl mb-2">📬</div>
+                        <h3 class="font-bold text-lg mb-2">Nhận bài viết mới</h3>
+                        <p class="text-white/80 text-sm mb-4">Tips về AI & Marketing mỗi tuần</p>
+                        <form class="space-y-3">
+                            <input type="email" placeholder="Email của bạn"
+                                class="w-full px-4 py-3 bg-white/20 border border-white/30 rounded-lg text-white placeholder-white/60 text-sm focus:outline-none focus:border-white">
+                            <button
+                                class="w-full py-3 bg-white text-bv-red font-semibold rounded-lg hover:bg-gray-100 transition-colors text-sm">Đăng
+                                ký miễn phí</button>
+                        </form>
+                    </div>
+
+                    <!-- Related Posts -->
+                    <div>
+                        <h3 class="font-bold text-lg mb-4">Bài viết liên quan</h3>
+                        <div class="space-y-4">
+                            <a href="#" class="group flex gap-3">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&q=80"
+                                    class="w-16 h-16 rounded-lg object-cover flex-shrink-0">
+                                <div>
+                                    <h4
+                                        class="font-medium text-sm line-clamp-2 group-hover:text-bv-red transition-colors">
+                                        GEO: Tối ưu cho Generative Engine</h4>
+                                    <span class="text-xs text-gray-500">8 phút đọc</span>
+                                </div>
+                            </a>
+                            <a href="#" class="group flex gap-3">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=100&q=80"
+                                    class="w-16 h-16 rounded-lg object-cover flex-shrink-0">
+                                <div>
+                                    <h4
+                                        class="font-medium text-sm line-clamp-2 group-hover:text-bv-red transition-colors">
+                                        LLM Seeding: Chiến lược mới</h4>
+                                    <span class="text-xs text-gray-500">10 phút đọc</span>
+                                </div>
+                            </a>
+                            <a href="#" class="group flex gap-3">
+                                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=100&q=80"
+                                    class="w-16 h-16 rounded-lg object-cover flex-shrink-0">
+                                <div>
+                                    <h4
+                                        class="font-medium text-sm line-clamp-2 group-hover:text-bv-red transition-colors">
+                                        n8n Automation cho Marketing</h4>
+                                    <span class="text-xs text-gray-500">15 phút đọc</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Popular Tags -->
+                    <div>
+                        <h3 class="font-bold text-lg mb-4">Chủ đề phổ biến</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="/tag/seo/"
+                                class="px-3 py-1.5 bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 text-sm rounded-full hover:bg-bv-red hover:text-white transition-colors">SEO</a>
+                            <a href="/tag/ai/"
+                                class="px-3 py-1.5 bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 text-sm rounded-full hover:bg-bv-red hover:text-white transition-colors">AI</a>
+                            <a href="/tag/chatgpt/"
+                                class="px-3 py-1.5 bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 text-sm rounded-full hover:bg-bv-red hover:text-white transition-colors">ChatGPT</a>
+                            <a href="/tag/automation/"
+                                class="px-3 py-1.5 bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 text-sm rounded-full hover:bg-bv-red hover:text-white transition-colors">Automation</a>
+                            <a href="/tag/content/"
+                                class="px-3 py-1.5 bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 text-sm rounded-full hover:bg-bv-red hover:text-white transition-colors">Content</a>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- ========== RELATED POSTS SECTION ========== -->
+    <section class="py-16 bg-section-alt">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold mb-8">Có thể bạn quan tâm</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <article
+                    class="group bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-xl overflow-hidden hover:border-bv-red/30 transition-all">
+                    <div class="aspect-[16/10]"><img
+                            src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&q=80"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4"><span class="text-xs text-purple-500 font-medium">AI & Automation</span>
+                        <h4 class="font-semibold mt-1 mb-2 line-clamp-2 text-sm group-hover:text-bv-red">ChatGPT để viết
+                            content nhanh hơn 5x</h4><span class="text-xs text-gray-500">8 phút</span>
+                    </div>
+                </article>
+                <article
+                    class="group bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-xl overflow-hidden hover:border-bv-red/30 transition-all">
+                    <div class="aspect-[16/10]"><img
+                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4"><span class="text-xs text-blue-500 font-medium">Marketing</span>
+                        <h4 class="font-semibold mt-1 mb-2 line-clamp-2 text-sm group-hover:text-bv-red">Google Ads cho
+                            người mới: A-Z</h4><span class="text-xs text-gray-500">15 phút</span>
+                    </div>
+                </article>
+                <article
+                    class="group bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-xl overflow-hidden hover:border-bv-red/30 transition-all">
+                    <div class="aspect-[16/10]"><img
+                            src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&q=80"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4"><span class="text-xs text-yellow-500 font-medium">Deep Work</span>
+                        <h4 class="font-semibold mt-1 mb-2 line-clamp-2 text-sm group-hover:text-bv-red">Phương pháp
+                            Pomodoro hiệu quả</h4><span class="text-xs text-gray-500">10 phút</span>
+                    </div>
+                </article>
+                <article
+                    class="group bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-xl overflow-hidden hover:border-bv-red/30 transition-all">
+                    <div class="aspect-[16/10]"><img
+                            src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4"><span class="text-xs text-green-500 font-medium">Content</span>
+                        <h4 class="font-semibold mt-1 mb-2 line-clamp-2 text-sm group-hover:text-bv-red">Content
+                            Calendar: Template</h4><span class="text-xs text-gray-500">12 phút</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER (Same as Homepage - No Author) ========== -->
+    <footer class="bg-gray-100 dark:bg-charcoal-light border-t border-gray-200 dark:border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div>
+                    <a href="/" class="flex items-center gap-3 mb-4">
+                        <img src="https://binhvuong.vn/wp-content/uploads/2025/10/BinhvuongAImarketingdedang.webp"
+                            alt="Bình Vương Logo" class="h-10 w-auto">
+                        <span class="font-bold text-xl tracking-tight ml-2 text-gray-900 dark:text-white">Binh Vuong
+                            <span class="text-bv-red">AI marketing</span></span>
+                    </a>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">Chia sẻ kinh nghiệm thực chiến về AI,
+                        Marketing và Automation.</p>
+                    <!-- Social Icons -->
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 rounded-lg bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-blue-600 hover:border-blue-600 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-lg bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-blue-700 hover:border-blue-700 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-lg bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-[#0068FF] hover:border-[#0068FF] transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12c0 5.52 4.48 10 10 10s10-4.48 10-10c0-5.52-4.48-10-10-10zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.49 1.02-.74 3.99-1.74 6.65-2.89 7.99-3.45 3.8-1.6 4.59-1.88 5.1-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.27-.04.42z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-lg bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-red-500 hover:border-red-500 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Blog</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="/blog/ai-automation/" class="text-gray-600 dark:text-gray-400 hover:text-bv-red">AI
+                                & Automation</a></li>
+                        <li><a href="/blog/marketing/"
+                                class="text-gray-600 dark:text-gray-400 hover:text-bv-red">Marketing</a></li>
+                        <li><a href="/blog/content/"
+                                class="text-gray-600 dark:text-gray-400 hover:text-bv-red">Content</a></li>
+                        <li><a href="/blog/deep-work/" class="text-gray-600 dark:text-gray-400 hover:text-bv-red">Deep
+                                Work</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Tools</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-bv-red">Focus to Notion</a>
+                        </li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-bv-red">MiniCRM Phòng
+                                Khám</a></li>
+                        <li><a href="#" class="text-gray-600 dark:text-gray-400 hover:text-bv-red">SEO Checker</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Liên kết</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="/ve-toi/" class="text-gray-600 dark:text-gray-400 hover:text-bv-red">Về tôi</a>
+                        </li>
+                        <li><a href="/lien-he/" class="text-gray-600 dark:text-gray-400 hover:text-bv-red">Liên hệ</a>
+                        </li>
+                        <li><a href="/case-study/" class="text-gray-600 dark:text-gray-400 hover:text-bv-red">Case
+                                Study</a></li>
+                        <li><a href="/khoa-hoc/" class="text-gray-600 dark:text-gray-400 hover:text-bv-red">Khóa học</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-200 dark:border-white/5">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-500">© 2025 Bình Vương • vuongnguyenbinh@gmail.com • 096 373 8833</p>
+                <span
+                    class="px-3 py-1 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded text-xs text-gray-500">Đã
+                    đăng ký Bộ Công Thương</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Zalo -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="https://zalo.me/0963738833" target="_blank"
+            class="flex items-center justify-center w-14 h-14 bg-[#0068FF] hover:bg-[#0055DD] rounded-full shadow-lg shadow-blue-500/30 hover:scale-110 transition-all">
+            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12c0 5.52 4.48 10 10 10s10-4.48 10-10c0-5.52-4.48-10-10-10zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.06-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.49 1.02-.74 3.99-1.74 6.65-2.89 7.99-3.45 3.8-1.6 4.59-1.88 5.1-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.27-.04.42z" />
+            </svg>
+        </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Reading progress
+        window.addEventListener('scroll', () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (window.scrollY / docHeight) * 100;
+            document.getElementById('readingProgress').style.width = progress + '%';
+        });
+
+        // TOC active state
+        const tocLinks = document.querySelectorAll('.toc-link');
+        const sections = document.querySelectorAll('h2[id]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (scrollY >= sectionTop) current = section.getAttribute('id');
+            });
+            tocLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }));
+    </script>
+</body>
+
+</html>

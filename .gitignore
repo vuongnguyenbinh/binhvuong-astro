@@ -1,0 +1,30 @@
+# Node dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# Astro build
+.astro/
+dist/
+
+# Environment variables
+.env*
+!.env.example
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Build
+*.tsbuildinfo
+
+# Lock files
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
