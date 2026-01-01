@@ -1,4 +1,5 @@
 # WIREFRAME DOCUMENTATION V3.0
+
 ## Bình Vương Blog - AI Marketing Dễ Dàng
 
 **Version:** 3.0 | **Date:** 31/12/2025  
@@ -17,16 +18,16 @@
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-| Element | Specs |
-|---------|-------|
-| Height | 64px mobile, 80px desktop |
-| Position | Sticky top-0 z-50 |
-| Background | bg-white/80 dark:bg-charcoal/80 backdrop-blur-xl |
-| Logo | Nested circles + Brand name + Tagline |
-| Nav | 5 items, hidden on mobile |
-| Search | Input với icon, hidden < md |
-| Theme Toggle | Icon button, sun/moon |
-| CTA | "📧 Đăng ký" button với glow |
+| Element      | Specs                                            |
+| ------------ | ------------------------------------------------ |
+| Height       | 64px mobile, 80px desktop                        |
+| Position     | Sticky top-0 z-50                                |
+| Background   | bg-white/80 dark:bg-charcoal/80 backdrop-blur-xl |
+| Logo         | Nested circles + Brand name + Tagline            |
+| Nav          | 5 items, hidden on mobile                        |
+| Search       | Input với icon, hidden < md                      |
+| Theme Toggle | Icon button, sun/moon                            |
+| CTA          | "📧 Đăng ký" button với glow                     |
 
 ### 1.2 Footer (All Pages)
 
@@ -52,6 +53,7 @@
 **URL:** `/`
 
 ### Section Flow:
+
 1. Hero (Email capture + Testimonial compact)
 2. Featured Posts (Backlinko style)
 3. Content Hubs (5 category cards)
@@ -127,6 +129,7 @@
 ```
 
 ### Features:
+
 - Reading Progress Bar (fixed dưới header)
 - TOC with active state on scroll
 - Share buttons: FB, Twitter, LinkedIn, Copy
@@ -200,31 +203,33 @@
 
 ## 7. BACKGROUND SYSTEM
 
-| Section | Background Class | Light | Dark |
-|---------|-----------------|-------|------|
-| Hero | bg-gradient-hero | White→Gray | Charcoal gradient |
-| Featured | bg-white | #FFF | #1E1E2A |
-| Content Hubs | bg-section-alt | #F8FAFC | #27272A |
-| Ebook | bg-section-accent | Red/Orange tint | Red glow |
-| Tools | bg-section-blue | Blue/Green tint | Blue glow |
-| Latest | bg-white | #FFF | #1E1E2A |
-| Testimonials | bg-section-purple | Purple tint | Purple glow |
-| Case Studies | bg-section-alt | #F8FAFC | #27272A |
-| About | bg-white | #FFF | #1E1E2A |
-| Newsletter | bg-bv-red | Solid red | Solid red |
-| Footer | bg-gray-100 | #F3F4F6 | #27272A |
+| Section      | Background Class  | Light           | Dark              |
+| ------------ | ----------------- | --------------- | ----------------- |
+| Hero         | bg-gradient-hero  | White→Gray      | Charcoal gradient |
+| Featured     | bg-white          | #FFF            | #1E1E2A           |
+| Content Hubs | bg-section-alt    | #F8FAFC         | #27272A           |
+| Ebook        | bg-section-accent | Red/Orange tint | Red glow          |
+| Tools        | bg-section-blue   | Blue/Green tint | Blue glow         |
+| Latest       | bg-white          | #FFF            | #1E1E2A           |
+| Testimonials | bg-section-purple | Purple tint     | Purple glow       |
+| Case Studies | bg-section-alt    | #F8FAFC         | #27272A           |
+| About        | bg-white          | #FFF            | #1E1E2A           |
+| Newsletter   | bg-bv-red         | Solid red       | Solid red         |
+| Footer       | bg-gray-100       | #F3F4F6         | #27272A           |
 
 ---
 
 ## 8. COLOR SYSTEM
 
 ### Brand
+
 - BV Red: #DA251D
 - BV Red Hover: #EF4444
 - Charcoal: #1E1E2A
 - Charcoal Light: #27272A
 
 ### Categories
+
 - AI & Automation: Purple (#8B5CF6)
 - Marketing: Blue (#3B82F6)
 - Content: Green (#10B981)
@@ -234,14 +239,14 @@
 
 ## 9. TYPOGRAPHY
 
-| Element | Size | Weight |
-|---------|------|--------|
-| H1 Hero | 48-64px | 800 |
-| H2 Section | 24-32px | 700 |
-| H3 Card | 18-20px | 600 |
-| Body | 16px | 400 |
-| Small | 14px | 400 |
-| Caption | 12px | 500 |
+| Element    | Size    | Weight |
+| ---------- | ------- | ------ |
+| H1 Hero    | 48-64px | 800    |
+| H2 Section | 24-32px | 700    |
+| H3 Card    | 18-20px | 600    |
+| Body       | 16px    | 400    |
+| Small      | 14px    | 400    |
+| Caption    | 12px    | 500    |
 
 ---
 
@@ -269,8 +274,8 @@ src/
 
 ## CHANGELOG
 
-| Version | Date | Changes |
-|---------|------|---------|
-| 1.0 | 30/12/2025 | Initial wireframes |
-| 2.0 | 31/12/2025 | Dark mode, motion guidelines |
-| 3.0 | 31/12/2025 | Light mode default, Content Hubs, Search bar, Tab links, No author footer |
+| Version | Date       | Changes                                                                   |
+| ------- | ---------- | ------------------------------------------------------------------------- |
+| 1.0     | 30/12/2025 | Initial wireframes                                                        |
+| 2.0     | 31/12/2025 | Dark mode, motion guidelines                                              |
+| 3.0     | 31/12/2025 | Light mode default, Content Hubs, Search bar, Tab links, No author footer |

@@ -1,4 +1,5 @@
 # DESIGN DNA DOCUMENT (V2.1)
+
 ## Bình Vương - AI Marketing Dễ Dàng
 
 **Version:** 2.1 | **Date:** 31/12/2025  
@@ -10,21 +11,21 @@
 
 ### 1.1 Design Direction
 
-| Attribute | Value |
-|-----------|-------|
-| **Style** | Tech-minimalism với Light Mode mặc định, Dark Mode tùy chọn |
-| **Spirit** | "Simple but Optimal" (Đơn giản nhưng Tối ưu) |
-| **Keywords** | Data Flow, Automation, Connection, AI-Powered |
-| **Mood** | Professional, Technical, Trustworthy, Modern |
+| Attribute    | Value                                                       |
+| ------------ | ----------------------------------------------------------- |
+| **Style**    | Tech-minimalism với Light Mode mặc định, Dark Mode tùy chọn |
+| **Spirit**   | "Simple but Optimal" (Đơn giản nhưng Tối ưu)                |
+| **Keywords** | Data Flow, Automation, Connection, AI-Powered               |
+| **Mood**     | Professional, Technical, Trustworthy, Modern                |
 
 ### 1.2 Design Pillars
 
-| Pillar | Description | Application |
-|--------|-------------|-------------|
-| **Depth** | Không gian có chiều sâu, layers | Multi-layer backgrounds, glows, blurs |
-| **Flow** | Dòng chảy dữ liệu, kết nối | Animated particles, connection lines |
-| **Clarity** | Thông tin rõ ràng | Clean typography, proper hierarchy |
-| **Tech-Vibe** | Cảm giác công nghệ | Scanlines, grid patterns, glow effects |
+| Pillar        | Description                     | Application                            |
+| ------------- | ------------------------------- | -------------------------------------- |
+| **Depth**     | Không gian có chiều sâu, layers | Multi-layer backgrounds, glows, blurs  |
+| **Flow**      | Dòng chảy dữ liệu, kết nối      | Animated particles, connection lines   |
+| **Clarity**   | Thông tin rõ ràng               | Clean typography, proper hierarchy     |
+| **Tech-Vibe** | Cảm giác công nghệ              | Scanlines, grid patterns, glow effects |
 
 ---
 
@@ -35,22 +36,22 @@
 ```css
 :root {
   /* Base Colors */
-  --charcoal: #1E1E2A;          /* Nền chính */
-  --charcoal-light: #27272A;    /* Nền card */
-  --charcoal-lighter: #3F3F46;  /* Nền hover */
-  
+  --charcoal: #1e1e2a; /* Nền chính */
+  --charcoal-light: #27272a; /* Nền card */
+  --charcoal-lighter: #3f3f46; /* Nền hover */
+
   /* Brand Colors */
-  --binh-vuong-red: #DA251D;    /* Màu thương hiệu chính */
-  --red-hover: #EF4444;         /* Hover state */
+  --binh-vuong-red: #da251d; /* Màu thương hiệu chính */
+  --red-hover: #ef4444; /* Hover state */
   --red-glow: rgba(218, 37, 29, 0.2); /* Glow effect */
-  
+
   /* Text Colors */
-  --text-white: #FFFFFF;        /* Tiêu đề */
-  --text-gray: #D1D5DB;         /* Body text */
-  --text-muted: #9CA3AF;        /* Meta text */
-  
+  --text-white: #ffffff; /* Tiêu đề */
+  --text-gray: #d1d5db; /* Body text */
+  --text-muted: #9ca3af; /* Meta text */
+
   /* Border & Lines */
-  --line-color: #374151;        /* Đường kẻ, viền */
+  --line-color: #374151; /* Đường kẻ, viền */
   --border-subtle: rgba(255, 255, 255, 0.1);
 }
 ```
@@ -60,11 +61,11 @@
 ```css
 :root {
   /* Functional Accents */
-  --blue-trust: #3B82F6;        /* Web, Video, Tech */
-  --green-growth: #10B981;      /* Success, Money, Sheet */
-  --yellow-attention: #EAB308;  /* Ads, Warning, Affiliate */
-  --purple-ai: #8B5CF6;         /* AI, Brain, Automation */
-  
+  --blue-trust: #3b82f6; /* Web, Video, Tech */
+  --green-growth: #10b981; /* Success, Money, Sheet */
+  --yellow-attention: #eab308; /* Ads, Warning, Affiliate */
+  --purple-ai: #8b5cf6; /* AI, Brain, Automation */
+
   /* Glow Variants (20% opacity) */
   --blue-glow: rgba(59, 130, 246, 0.2);
   --green-glow: rgba(16, 185, 129, 0.2);
@@ -77,13 +78,13 @@
 
 ```css
 .light-mode {
-  --charcoal: #FFFFFF;
-  --charcoal-light: #F9FAFB;
-  --charcoal-lighter: #F3F4F6;
-  --text-white: #1E1E2A;
-  --text-gray: #4B5563;
-  --text-muted: #6B7280;
-  --line-color: #E5E7EB;
+  --charcoal: #ffffff;
+  --charcoal-light: #f9fafb;
+  --charcoal-lighter: #f3f4f6;
+  --text-white: #1e1e2a;
+  --text-gray: #4b5563;
+  --text-muted: #6b7280;
+  --line-color: #e5e7eb;
   --border-subtle: rgba(0, 0, 0, 0.1);
 }
 ```
@@ -111,34 +112,43 @@ Layer 5: Content
 ```html
 <!-- Background Container -->
 <div class="relative min-h-screen bg-[#1E1E2A] overflow-hidden">
-  
   <!-- Layer 2: Vignette -->
-  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_#1E1E2A_70%)]"></div>
-  
+  <div
+    class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_#1E1E2A_70%)]"
+  ></div>
+
   <!-- Layer 3: Scanlines Texture (5% opacity) -->
-  <div class="absolute inset-0 opacity-[0.03]" 
-       style="background-image: repeating-linear-gradient(
+  <div
+    class="absolute inset-0 opacity-[0.03]"
+    style="background-image: repeating-linear-gradient(
          0deg,
          transparent,
          transparent 2px,
          rgba(255,255,255,0.03) 2px,
          rgba(255,255,255,0.03) 4px
-       )">
-  </div>
-  
+       )"
+  ></div>
+
   <!-- Layer 3b: Grid Pattern (optional) -->
-  <div class="absolute inset-0 opacity-[0.02]"
-       style="background-image: 
+  <div
+    class="absolute inset-0 opacity-[0.02]"
+    style="background-image: 
          linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
          linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
-         background-size: 50px 50px;">
-  </div>
-  
+         background-size: 50px 50px;"
+  ></div>
+
   <!-- Layer 4: Glow Blobs -->
-  <div class="absolute -top-40 -right-40 w-96 h-96 bg-red-600/10 rounded-full blur-[120px] animate-pulse"></div>
-  <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-600/10 rounded-full blur-[100px]"></div>
-  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/5 rounded-full blur-[150px]"></div>
-  
+  <div
+    class="absolute -top-40 -right-40 w-96 h-96 bg-red-600/10 rounded-full blur-[120px] animate-pulse"
+  ></div>
+  <div
+    class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-600/10 rounded-full blur-[100px]"
+  ></div>
+  <div
+    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/5 rounded-full blur-[150px]"
+  ></div>
+
   <!-- Content Layer -->
   <div class="relative z-10">
     <!-- Page content here -->
@@ -162,25 +172,25 @@ Layer 5: Content
 ### 4.1 Font Family
 
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
 
 :root {
-  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 ```
 
 ### 4.2 Type Scale
 
-| Element | Size | Weight | Color | Line Height |
-|---------|------|--------|-------|-------------|
-| H1 (Hero) | 48-64px | 800 (ExtraBold) | White | 1.1 |
-| H2 (Section) | 32-40px | 700 (Bold) | White | 1.2 |
-| H3 (Card Title) | 20-24px | 700 (Bold) | White | 1.3 |
-| H4 (Subtitle) | 18px | 600 (SemiBold) | White | 1.4 |
-| Body Large | 18px | 400 (Regular) | Gray-300 | 1.7 |
-| Body | 16px | 300-400 | Gray-300 | 1.6 |
-| Small | 14px | 400 | Gray-400 | 1.5 |
-| Caption | 12px | 500 | Gray-500 | 1.4 |
+| Element         | Size    | Weight          | Color    | Line Height |
+| --------------- | ------- | --------------- | -------- | ----------- |
+| H1 (Hero)       | 48-64px | 800 (ExtraBold) | White    | 1.1         |
+| H2 (Section)    | 32-40px | 700 (Bold)      | White    | 1.2         |
+| H3 (Card Title) | 20-24px | 700 (Bold)      | White    | 1.3         |
+| H4 (Subtitle)   | 18px    | 600 (SemiBold)  | White    | 1.4         |
+| Body Large      | 18px    | 400 (Regular)   | Gray-300 | 1.7         |
+| Body            | 16px    | 300-400         | Gray-300 | 1.6         |
+| Small           | 14px    | 400             | Gray-400 | 1.5         |
+| Caption         | 12px    | 500             | Gray-500 | 1.4         |
 
 ### 4.3 Text Styling
 
@@ -250,7 +260,7 @@ Layer 5: Content
 
 /* Primary Button Glow Effect */
 .btn-primary::before {
-  content: '';
+  content: "";
   @apply absolute inset-0 
          bg-gradient-to-r from-transparent via-white/20 to-transparent
          -translate-x-full
@@ -309,11 +319,21 @@ Layer 5: Content
          text-xs font-semibold uppercase tracking-wide;
 }
 
-.tag-red { @apply bg-red-500/20 text-red-400; }
-.tag-blue { @apply bg-blue-500/20 text-blue-400; }
-.tag-green { @apply bg-green-500/20 text-green-400; }
-.tag-purple { @apply bg-purple-500/20 text-purple-400; }
-.tag-yellow { @apply bg-yellow-500/20 text-yellow-400; }
+.tag-red {
+  @apply bg-red-500/20 text-red-400;
+}
+.tag-blue {
+  @apply bg-blue-500/20 text-blue-400;
+}
+.tag-green {
+  @apply bg-green-500/20 text-green-400;
+}
+.tag-purple {
+  @apply bg-purple-500/20 text-purple-400;
+}
+.tag-yellow {
+  @apply bg-yellow-500/20 text-yellow-400;
+}
 
 /* Status Badge */
 .badge {
@@ -321,8 +341,12 @@ Layer 5: Content
          px-2 py-0.5 rounded text-xs font-medium;
 }
 
-.badge-free { @apply bg-green-500/20 text-green-400; }
-.badge-pro { @apply bg-purple-500/20 text-purple-400; }
+.badge-free {
+  @apply bg-green-500/20 text-green-400;
+}
+.badge-pro {
+  @apply bg-purple-500/20 text-purple-400;
+}
 ```
 
 ### 5.5 Icon Containers
@@ -335,10 +359,18 @@ Layer 5: Content
          transition-all duration-200;
 }
 
-.icon-box-red { @apply bg-red-500/20 text-red-400; }
-.icon-box-blue { @apply bg-blue-500/20 text-blue-400; }
-.icon-box-green { @apply bg-green-500/20 text-green-400; }
-.icon-box-purple { @apply bg-purple-500/20 text-purple-400; }
+.icon-box-red {
+  @apply bg-red-500/20 text-red-400;
+}
+.icon-box-blue {
+  @apply bg-blue-500/20 text-blue-400;
+}
+.icon-box-green {
+  @apply bg-green-500/20 text-green-400;
+}
+.icon-box-purple {
+  @apply bg-purple-500/20 text-purple-400;
+}
 
 /* Animated icon */
 .icon-animated {
@@ -356,30 +388,35 @@ Hiệu ứng hạt dữ liệu chạy trên đường nối - đặc trưng củ
 
 ```jsx
 // React/Astro Component
-const DataFlowLine = ({ path, color = '#DA251D', duration = '2s', delay = '0s' }) => (
+const DataFlowLine = ({
+  path,
+  color = "#DA251D",
+  duration = "2s",
+  delay = "0s",
+}) => (
   <svg className="absolute inset-0 w-full h-full pointer-events-none">
     {/* Static path */}
-    <path 
-      d={path} 
-      stroke="#374151" 
-      strokeWidth="1" 
+    <path
+      d={path}
+      stroke="#374151"
+      strokeWidth="1"
       fill="none"
       strokeDasharray="4 4"
     />
     {/* Animated dot */}
     <circle r="3" fill={color}>
-      <animateMotion 
-        dur={duration} 
-        repeatCount="indefinite" 
+      <animateMotion
+        dur={duration}
+        repeatCount="indefinite"
         path={path}
         begin={delay}
       />
     </circle>
     {/* Glow trail */}
     <circle r="6" fill={color} opacity="0.3">
-      <animateMotion 
-        dur={duration} 
-        repeatCount="indefinite" 
+      <animateMotion
+        dur={duration}
+        repeatCount="indefinite"
         path={path}
         begin={delay}
       />
@@ -415,39 +452,39 @@ module.exports = {
   theme: {
     extend: {
       animation: {
-        'spin-slow': 'spin 8s linear infinite',
-        'pulse-slow': 'pulse 3s ease-in-out infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
-        'slide-up': 'slideUp 0.5s ease-out',
-        'slide-down': 'slideDown 0.5s ease-out',
-        'fade-in': 'fadeIn 0.5s ease-out',
-        'scale-in': 'scaleIn 0.3s ease-out',
+        "spin-slow": "spin 8s linear infinite",
+        "pulse-slow": "pulse 3s ease-in-out infinite",
+        float: "float 6s ease-in-out infinite",
+        glow: "glow 2s ease-in-out infinite alternate",
+        "slide-up": "slideUp 0.5s ease-out",
+        "slide-down": "slideDown 0.5s ease-out",
+        "fade-in": "fadeIn 0.5s ease-out",
+        "scale-in": "scaleIn 0.3s ease-out",
       },
       keyframes: {
         float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
         },
         glow: {
-          '0%': { opacity: '0.5', transform: 'scale(1)' },
-          '100%': { opacity: '1', transform: 'scale(1.05)' },
+          "0%": { opacity: "0.5", transform: "scale(1)" },
+          "100%": { opacity: "1", transform: "scale(1.05)" },
         },
         slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
+          "0%": { opacity: "0", transform: "translateY(20px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
         slideDown: {
-          '0%': { opacity: '0', transform: 'translateY(-20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
+          "0%": { opacity: "0", transform: "translateY(-20px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
         fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
         },
         scaleIn: {
-          '0%': { opacity: '0', transform: 'scale(0.95)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
+          "0%": { opacity: "0", transform: "scale(0.95)" },
+          "100%": { opacity: "1", transform: "scale(1)" },
         },
       },
     },
@@ -490,10 +527,21 @@ const observerOptions = {
 }
 
 @keyframes slide {
-  0%, 30% { transform: translateX(0); }
-  33%, 63% { transform: translateX(-33.333%); }
-  66%, 96% { transform: translateX(-66.666%); }
-  100% { transform: translateX(0); }
+  0%,
+  30% {
+    transform: translateX(0);
+  }
+  33%,
+  63% {
+    transform: translateX(-33.333%);
+  }
+  66%,
+  96% {
+    transform: translateX(-66.666%);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 ```
 
@@ -506,16 +554,20 @@ const observerOptions = {
 ```html
 <section class="relative py-20 lg:py-32">
   <!-- Background effects (per section if needed) -->
-  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-purple-500/5 to-transparent"></div>
-  
+  <div
+    class="absolute inset-0 bg-gradient-to-b from-transparent via-purple-500/5 to-transparent"
+  ></div>
+
   <div class="container relative z-10">
     <!-- Section Header -->
     <div class="text-center mb-12 lg:mb-16">
       <span class="tag tag-red mb-4">Section Label</span>
-      <h2 class="text-3xl lg:text-4xl font-bold text-white mb-4">Section Title</h2>
+      <h2 class="text-3xl lg:text-4xl font-bold text-white mb-4">
+        Section Title
+      </h2>
       <p class="text-gray-400 max-w-2xl mx-auto">Section description</p>
     </div>
-    
+
     <!-- Section Content -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       <!-- Items -->
@@ -544,13 +596,19 @@ const observerOptions = {
 
 ```css
 /* 2-column feature grid */
-.grid-2 { @apply grid grid-cols-1 md:grid-cols-2 gap-6; }
+.grid-2 {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+}
 
 /* 3-column card grid */
-.grid-3 { @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6; }
+.grid-3 {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
 
 /* 4-column post grid */
-.grid-4 { @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5; }
+.grid-4 {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5;
+}
 
 /* Bento grid (mixed sizes) */
 .grid-bento {
