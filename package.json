@@ -1,0 +1,29 @@
+{
+  "name": "binhvuongaiblog",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "keywords": [
+    "astro",
+    "blog",
+    "ai-marketing"
+  ],
+  "author": "Binh Vuong",
+  "license": "MIT",
+  "description": "Binh Vuong - AI Marketing De Dang Blog",
+  "dependencies": {
+    "@astrojs/alpinejs": "^0.4.9",
+    "@astrojs/check": "^0.9.6",
+    "@astrojs/tailwind": "^6.0.2",
+    "alpinejs": "^3.15.3",
+    "astro": "^5.16.6",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3"
+  }
+}
