@@ -1,0 +1,113 @@
+---
+/**
+ * Tool Detail Page - Display tool information
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/global/Header.astro";
+import Footer from "@/components/global/Footer.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const tools = await getCollection("tools");
+  return tools.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+const { tool } = Astro.props;
+const { Content } = await render(tool);
+---
+
+<BaseLayout
+  title={`${tool.data.title} | Bình Vương`}
+  description={tool.data.description}
+  ogImage={tool.data.featuredImage}
+>
+  <Header />
+
+  <main class="min-h-screen bg-white dark:bg-charcoal">
+    <!-- Hero -->
+    <section class="bg-gradient-hero py-12 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-4xl">{tool.data.icon}</span>
+              {tool.data.pricing?.isFree ? (
+                <span class="px-3 py-1 bg-green-500 text-white text-xs font-semibold rounded-full">FREE</span>
+              ) : (
+                <span class="px-3 py-1 bg-purple-500 text-white text-xs font-semibold rounded-full">PREMIUM</span>
+              )}
+            </div>
+            <h1 class="text-3xl lg:text-4xl font-bold mb-4">{tool.data.title}</h1>
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
+              {tool.data.description}
+            </p>
+
+            <!-- Features -->
+            <ul class="space-y-3 mb-8">
+              {tool.data.features.map((feature) => (
+                <li class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                  <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            {tool.data.demoUrl && (
+              <a
+                href={tool.data.demoUrl}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-bv-red hover:bg-bv-red-hover text-white font-semibold rounded-xl transition-colors"
+              >
+                Dùng thử ngay →
+              </a>
+            )}
+          </div>
+
+          <!-- Screenshot -->
+          <div class="relative">
+            <div class="aspect-video rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 shadow-xl">
+              <img
+                src={tool.data.featuredImage}
+                alt={tool.data.title}
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    {tool.data.screenshots && tool.data.screenshots.length > 0 && (
+      <section class="py-12 lg:py-16 bg-gray-50 dark:bg-charcoal-light/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-2xl font-bold mb-8">Screenshots</h2>
+          <div class="grid md:grid-cols-2 gap-6">
+            {tool.data.screenshots.map((screenshot) => (
+              <div class="aspect-video rounded-xl overflow-hidden border border-gray-200 dark:border-white/10">
+                <img src={screenshot} alt="Screenshot" class="w-full h-full object-cover" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Content -->
+    <section class="py-12 lg:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-bv-red">
+          <Content />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

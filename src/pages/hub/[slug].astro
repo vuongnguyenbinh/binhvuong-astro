@@ -1,0 +1,100 @@
+---
+/**
+ * Hub Detail Page - Display learning hub with chapters
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/global/Header.astro";
+import Footer from "@/components/global/Footer.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const hubs = await getCollection("hubs");
+  return hubs.map((hub) => ({
+    params: { slug: hub.slug },
+    props: { hub },
+  }));
+}
+
+const { hub } = Astro.props;
+const { Content } = await render(hub);
+---
+
+<BaseLayout
+  title={`${hub.data.title} | Bình Vương`}
+  description={hub.data.description}
+  ogImage={hub.data.featuredImage}
+>
+  <Header />
+
+  <main class="min-h-screen bg-white dark:bg-charcoal">
+    <!-- Hero -->
+    <section class="bg-gradient-hero py-12 lg:py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-5xl mb-4 block">{hub.data.icon}</span>
+          <h1 class="text-3xl lg:text-4xl font-bold mb-4">{hub.data.title}</h1>
+          <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-6">
+            {hub.data.description}
+          </p>
+          {hub.data.totalReadingTime && (
+            <span class="inline-flex items-center gap-2 px-4 py-2 bg-purple-500/10 text-purple-500 rounded-full text-sm font-medium">
+              ⏱️ {hub.data.totalReadingTime}
+            </span>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapters -->
+    <section class="py-12 lg:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-bold mb-8">Nội dung</h2>
+        <div class="space-y-4">
+          {hub.data.chapters.map((chapter, index) => (
+            <div class="bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl p-5 hover:border-purple-500/30 transition-colors">
+              <div class="flex items-start gap-4">
+                <span class="w-10 h-10 bg-purple-500/10 text-purple-500 rounded-lg flex items-center justify-center font-bold flex-shrink-0">
+                  {index + 1}
+                </span>
+                <div class="flex-1">
+                  <h3 class="font-semibold text-lg mb-1">{chapter.title}</h3>
+                  <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">{chapter.excerpt}</p>
+                  <span class="text-xs text-gray-500">⏱️ {chapter.duration}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <section class="py-12 lg:py-16 bg-gray-50 dark:bg-charcoal-light/30">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-bv-red">
+          <Content />
+        </div>
+      </div>
+    </section>
+
+    <!-- Lead Magnet -->
+    {hub.data.leadMagnet && (
+      <section class="py-12 lg:py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-2xl p-8 text-center">
+            <h3 class="text-xl font-bold mb-2">{hub.data.leadMagnet.title}</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">{hub.data.leadMagnet.description}</p>
+            <a
+              href={hub.data.leadMagnet.downloadUrl}
+              class="inline-flex items-center gap-2 px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-semibold rounded-xl transition-colors"
+            >
+              📥 Tải miễn phí
+            </a>
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+
+  <Footer />
+</BaseLayout>
