@@ -1,7 +1,7 @@
 ---
 /**
  * Homepage - Main landing page
- * Sections: Hero, Featured Posts, Content Hubs, Tools, Newsletter
+ * Sections: Hero, Featured Posts, Content Hubs, Tools, Latest Posts, Testimonials, Case Studies, About
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/global/Header.astro";
@@ -91,14 +91,14 @@ import ZaloFloat from "@/components/global/ZaloFloat.astro";
         <div class="flex items-center justify-between mb-10">
           <div>
             <span class="inline-block px-3 py-1 bg-bv-red/10 text-bv-red text-xs font-semibold rounded-full mb-3">BÀI VIẾT NỔI BẬT</span>
-            <h2 class="text-2xl lg:text-3xl font-bold">Học AI Marketing từ thực chiến</h2>
+            <h2 class="text-2xl lg:text-3xl font-bold">Từ AI Marketing đến Automation</h2>
           </div>
           <a href="/blog/" class="hidden sm:inline-flex items-center gap-2 text-bv-red font-medium hover:underline">Xem tất cả →</a>
         </div>
         <div class="grid lg:grid-cols-3 gap-6">
           <!-- Main Featured -->
           <div class="lg:col-span-2 lg:row-span-2">
-            <article class="group h-full bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-2xl overflow-hidden hover:border-bv-red/30 transition-all card-glow flex flex-col">
+            <a href="/blog/ai-automation/chien-luoc-seo-2025-voi-ai/" class="group block h-full bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-2xl overflow-hidden hover:border-bv-red/30 hover:shadow-xl transition-all">
               <div class="relative aspect-[16/9] overflow-hidden">
                 <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80" alt="AI Marketing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
@@ -106,7 +106,7 @@ import ZaloFloat from "@/components/global/ZaloFloat.astro";
                   <span class="px-3 py-1 bg-purple-500 text-white text-xs font-semibold rounded-full">AI & Automation</span>
                 </div>
               </div>
-              <div class="p-6 lg:p-8 flex-1 flex flex-col">
+              <div class="p-6 lg:p-8">
                 <div class="flex items-center gap-3 mb-3 text-sm text-gray-500">
                   <span>15 phút đọc</span>
                   <span>•</span>
@@ -115,54 +115,54 @@ import ZaloFloat from "@/components/global/ZaloFloat.astro";
                 <h3 class="text-xl lg:text-2xl font-bold mb-3 group-hover:text-bv-red transition-colors">
                   Cách xây dựng chiến lược SEO hiệu quả trong năm 2025 với AI
                 </h3>
-                <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 flex-1">
+                <p class="text-gray-600 dark:text-gray-400 line-clamp-2">
                   Hướng dẫn chi tiết về cách kết hợp AI tools vào quy trình SEO để tăng traffic organic...
                 </p>
               </div>
-            </article>
+            </a>
           </div>
           <!-- Side Posts -->
           <div class="space-y-4">
-            <article class="group flex gap-4 bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl p-4 hover:border-bv-red/30 transition-all">
+            <a href="/blog/ai-automation/geo-cach-thang-trong-ai-search/" class="group flex gap-4 bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl p-4 hover:border-bv-red/30 hover:shadow-lg transition-all">
               <div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&q=80" alt="" class="w-full h-full object-cover" />
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               </div>
               <div class="flex-1 min-w-0">
                 <span class="text-xs text-purple-500 font-medium">AI & Automation</span>
                 <h4 class="font-semibold mt-1 mb-2 line-clamp-2 group-hover:text-bv-red transition-colors">GEO: Cách thắng trong AI Search</h4>
                 <span class="text-xs text-gray-500">8 phút</span>
               </div>
-            </article>
-            <article class="group flex gap-4 bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl p-4 hover:border-bv-red/30 transition-all">
+            </a>
+            <a href="/blog/marketing/llm-seeding-chien-luoc-seo-moi/" class="group flex gap-4 bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl p-4 hover:border-bv-red/30 hover:shadow-lg transition-all">
               <div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
-                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=200&q=80" alt="" class="w-full h-full object-cover" />
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=200&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               </div>
               <div class="flex-1 min-w-0">
                 <span class="text-xs text-blue-500 font-medium">Marketing</span>
                 <h4 class="font-semibold mt-1 mb-2 line-clamp-2 group-hover:text-bv-red transition-colors">LLM Seeding: Chiến lược SEO mới</h4>
                 <span class="text-xs text-gray-500">10 phút</span>
               </div>
-            </article>
-            <article class="group flex gap-4 bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl p-4 hover:border-bv-red/30 transition-all">
+            </a>
+            <a href="/blog/content/7-chien-luoc-backlinks-chat-luong/" class="group flex gap-4 bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl p-4 hover:border-bv-red/30 hover:shadow-lg transition-all">
               <div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
-                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=200&q=80" alt="" class="w-full h-full object-cover" />
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=200&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               </div>
               <div class="flex-1 min-w-0">
                 <span class="text-xs text-green-500 font-medium">Content</span>
                 <h4 class="font-semibold mt-1 mb-2 line-clamp-2 group-hover:text-bv-red transition-colors">7 Chiến lược có backlinks chất lượng</h4>
                 <span class="text-xs text-gray-500">12 phút</span>
               </div>
-            </article>
-            <article class="group flex gap-4 bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl p-4 hover:border-bv-red/30 transition-all">
+            </a>
+            <a href="/blog/deepwork/pomodoro-tap-trung-hieu-qua/" class="group flex gap-4 bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl p-4 hover:border-bv-red/30 hover:shadow-lg transition-all">
               <div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
-                <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=200&q=80" alt="" class="w-full h-full object-cover" />
+                <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=200&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               </div>
               <div class="flex-1 min-w-0">
                 <span class="text-xs text-yellow-500 font-medium">Deep Work</span>
                 <h4 class="font-semibold mt-1 mb-2 line-clamp-2 group-hover:text-bv-red transition-colors">Pomodoro: Tập trung làm việc hiệu quả</h4>
                 <span class="text-xs text-gray-500">5 phút</span>
               </div>
-            </article>
+            </a>
           </div>
         </div>
       </div>
@@ -174,7 +174,7 @@ import ZaloFloat from "@/components/global/ZaloFloat.astro";
         <div class="text-center mb-12">
           <span class="inline-block px-3 py-1 bg-purple-500/10 text-purple-500 text-xs font-semibold rounded-full mb-3">RESOURCE HUBS</span>
           <h2 class="text-2xl lg:text-3xl font-bold mb-3">Trung tâm kiến thức</h2>
-          <p class="text-gray-600 dark:text-gray-400">Học theo chủ đề từ cơ bản đến nâng cao</p>
+          <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Nội dung theo từng chủ đề từ cơ bản đến nâng cao, giúp bạn theo dõi dễ dàng</p>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <!-- Hub 1: AI Marketing -->
@@ -231,51 +231,130 @@ import ZaloFloat from "@/components/global/ZaloFloat.astro";
       </div>
     </section>
 
-    <!-- ========== TOOLS SECTION ========== -->
+    <!-- ========== TOOLS SECTION (Image Cards) ========== -->
     <section class="py-16 lg:py-24 bg-section-blue">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
           <span class="inline-block px-3 py-1 bg-blue-500/10 text-blue-500 text-xs font-semibold rounded-full mb-3">CÔNG CỤ</span>
-          <h2 class="text-2xl lg:text-3xl font-bold mb-3">Tools giúp bạn làm việc hiệu quả hơn</h2>
+          <h2 class="text-2xl lg:text-3xl font-bold mb-3">Các công cụ <span class="text-bv-red">giúp bạn làm việc hiệu quả hơn</span></h2>
           <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Các công cụ miễn phí và trả phí được phát triển bởi Bình Vương.
+            Các công cụ miễn phí và trả phí được tôi tin dùng.
           </p>
         </div>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Tool 1 -->
-          <a href="/tools/focus-to-notion/" class="group block bg-white dark:bg-charcoal border border-gray-200 dark:border-white/5 rounded-2xl p-6 hover:border-bv-red/30 transition-all card-glow">
-            <div class="flex items-start justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white text-xl">📝</div>
-              <span class="px-2 py-1 bg-green-500/10 text-green-500 text-xs font-semibold rounded">FREE</span>
+          <a href="/tools/focus-to-notion/" class="group block bg-white dark:bg-charcoal border border-gray-200 dark:border-white/5 rounded-2xl overflow-hidden hover:border-bv-red/30 hover:shadow-xl transition-all">
+            <div class="aspect-video relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&q=80" alt="Focus to Notion" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 bg-green-500 text-white text-xs font-semibold rounded-full">FREE</span>
             </div>
-            <h3 class="text-lg font-bold mb-2 group-hover:text-bv-red transition-colors">Focus to Notion</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Quản lý task và sync dữ liệu với Notion tự động.</p>
-            <div class="text-xs text-gray-500">Chrome Extension • 1,000+ users</div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold mb-2 group-hover:text-bv-red transition-colors">Focus to Notion</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Quản lý task và sync dữ liệu với Notion tự động.</p>
+              <div class="flex items-center justify-between text-xs text-gray-500">
+                <span>Chrome Extension</span>
+                <span>👥 1,000+ users</span>
+              </div>
+            </div>
           </a>
           <!-- Tool 2 -->
-          <a href="/tools/minicrm-phong-kham/" class="group block bg-white dark:bg-charcoal border border-gray-200 dark:border-white/5 rounded-2xl p-6 hover:border-bv-red/30 transition-all card-glow">
-            <div class="flex items-start justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center text-white text-xl">🏥</div>
-              <span class="px-2 py-1 bg-bv-red/10 text-bv-red text-xs font-semibold rounded">99k/mo</span>
+          <a href="/tools/minicrm-phong-kham/" class="group block bg-white dark:bg-charcoal border border-gray-200 dark:border-white/5 rounded-2xl overflow-hidden hover:border-bv-red/30 hover:shadow-xl transition-all">
+            <div class="aspect-video relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="MiniCRM Phòng Khám" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 bg-purple-500 text-white text-xs font-semibold rounded-full">99k/mo</span>
             </div>
-            <h3 class="text-lg font-bold mb-2 group-hover:text-bv-red transition-colors">MiniCRM Phòng Khám</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Quản lý bệnh nhân, lịch hẹn và nhắc nhở tự động.</p>
-            <div class="text-xs text-gray-500">Web App • 50+ phòng khám</div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold mb-2 group-hover:text-bv-red transition-colors">MiniCRM Phòng Khám</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Quản lý bệnh nhân, lịch hẹn và nhắc nhở tự động.</p>
+              <div class="flex items-center justify-between text-xs text-gray-500">
+                <span>Web App</span>
+                <span>👥 50+ phòng khám</span>
+              </div>
+            </div>
           </a>
           <!-- Tool 3 -->
-          <a href="/tools/" class="group block bg-white dark:bg-charcoal border border-gray-200 dark:border-white/5 rounded-2xl p-6 hover:border-bv-red/30 transition-all card-glow">
-            <div class="flex items-start justify-between mb-4">
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-white text-xl">🔍</div>
-              <span class="px-2 py-1 bg-green-500/10 text-green-500 text-xs font-semibold rounded">FREE</span>
+          <a href="/tools/" class="group block bg-white dark:bg-charcoal border border-gray-200 dark:border-white/5 rounded-2xl overflow-hidden hover:border-bv-red/30 hover:shadow-xl transition-all">
+            <div class="aspect-video relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" alt="SEO Checker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 bg-green-500 text-white text-xs font-semibold rounded-full">FREE</span>
             </div>
-            <h3 class="text-lg font-bold mb-2 group-hover:text-bv-red transition-colors">SEO Checker</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Audit website và kiểm tra các vấn đề SEO cơ bản.</p>
-            <div class="text-xs text-gray-500">Web Tool • 500+ audits</div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold mb-2 group-hover:text-bv-red transition-colors">SEO Checker</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Audit website và kiểm tra các vấn đề SEO cơ bản.</p>
+              <div class="flex items-center justify-between text-xs text-gray-500">
+                <span>Web Tool</span>
+                <span>👥 500+ audits</span>
+              </div>
+            </div>
           </a>
         </div>
         <div class="text-center mt-10">
           <a href="/tools/" class="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-charcoal border border-gray-200 dark:border-white/10 rounded-xl font-medium hover:border-bv-red hover:text-bv-red transition-all">
             Xem tất cả công cụ →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== LATEST POSTS (with Category Tabs) ========== -->
+    <section class="py-16 lg:py-24 bg-white dark:bg-charcoal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-block px-3 py-1 bg-green-500/10 text-green-500 text-xs font-semibold rounded-full mb-3">BÀI VIẾT MỚI NHẤT</span>
+            <h2 class="text-2xl lg:text-3xl font-bold">Hướng dẫn mới nhất</h2>
+          </div>
+          <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-2">
+            <a href="/blog/" class="px-4 py-2 text-sm font-medium rounded-lg border border-bv-red text-bv-red bg-bv-red/10 whitespace-nowrap">Tất cả</a>
+            <a href="/blog/ai-automation/" class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-300 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:text-bv-red hover:border-bv-red whitespace-nowrap transition-colors">AI & Automation</a>
+            <a href="/blog/marketing/" class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-300 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:text-bv-red hover:border-bv-red whitespace-nowrap transition-colors">Marketing</a>
+            <a href="/blog/content/" class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-300 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:text-bv-red hover:border-bv-red whitespace-nowrap transition-colors">Content</a>
+            <a href="/blog/deepwork/" class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-300 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:text-bv-red hover:border-bv-red whitespace-nowrap transition-colors">Deep Work</a>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <a href="/blog/ai-automation/chatgpt-viet-content-nhanh/" class="group block bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl overflow-hidden hover:border-bv-red/30 hover:shadow-lg transition-all">
+            <div class="aspect-[16/9] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-4">
+              <span class="text-xs text-purple-500 font-medium">AI & Automation</span>
+              <h4 class="font-semibold mt-1 mb-2 line-clamp-2 text-sm group-hover:text-bv-red transition-colors">ChatGPT để viết content nhanh hơn 5x</h4>
+              <span class="text-xs text-gray-500">8 phút • 30/12/2025</span>
+            </div>
+          </a>
+          <a href="/blog/marketing/google-ads-cho-nguoi-moi/" class="group block bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl overflow-hidden hover:border-bv-red/30 hover:shadow-lg transition-all">
+            <div class="aspect-[16/9] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-4">
+              <span class="text-xs text-blue-500 font-medium">Marketing</span>
+              <h4 class="font-semibold mt-1 mb-2 line-clamp-2 text-sm group-hover:text-bv-red transition-colors">Google Ads cho người mới: Hướng dẫn A-Z</h4>
+              <span class="text-xs text-gray-500">15 phút • 29/12/2025</span>
+            </div>
+          </a>
+          <a href="/blog/deepwork/phuong-phap-pomodoro/" class="group block bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl overflow-hidden hover:border-bv-red/30 hover:shadow-lg transition-all">
+            <div class="aspect-[16/9] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-4">
+              <span class="text-xs text-yellow-500 font-medium">Deep Work</span>
+              <h4 class="font-semibold mt-1 mb-2 line-clamp-2 text-sm group-hover:text-bv-red transition-colors">Phương pháp Pomodoro hiệu quả</h4>
+              <span class="text-xs text-gray-500">10 phút • 28/12/2025</span>
+            </div>
+          </a>
+          <a href="/blog/content/content-calendar-template/" class="group block bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl overflow-hidden hover:border-bv-red/30 hover:shadow-lg transition-all">
+            <div class="aspect-[16/9] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-4">
+              <span class="text-xs text-green-500 font-medium">Content</span>
+              <h4 class="font-semibold mt-1 mb-2 line-clamp-2 text-sm group-hover:text-bv-red transition-colors">Content Calendar: Template và cách dùng</h4>
+              <span class="text-xs text-gray-500">12 phút • 27/12/2025</span>
+            </div>
           </a>
         </div>
       </div>
@@ -341,17 +420,21 @@ import ZaloFloat from "@/components/global/ZaloFloat.astro";
       </div>
     </section>
 
-    <!-- ========== TESTIMONIALS ========== -->
+    <!-- ========== TESTIMONIALS (Infinite Slider) ========== -->
     <section class="py-16 lg:py-24 bg-section-purple overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
           <span class="inline-block px-3 py-1 bg-yellow-500/10 text-yellow-600 text-xs font-semibold rounded-full mb-3">TESTIMONIALS</span>
           <h2 class="text-2xl lg:text-3xl font-bold mb-3">Người đọc nói gì</h2>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+      </div>
+      <!-- Infinite Slider -->
+      <div class="relative">
+        <div class="testimonial-slider flex gap-6 animate-scroll">
+          <!-- Card 1 -->
+          <div class="flex-shrink-0 w-80 bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
             <div class="mb-4 text-yellow-400">★★★★★</div>
-            <p class="text-gray-700 dark:text-gray-300 mb-6">"Nội dung về AI automation rất thực tế. Đã áp dụng n8n workflow và tiết kiệm được 8 tiếng mỗi tuần."</p>
+            <p class="text-gray-700 dark:text-gray-300 mb-6 text-sm">"Nội dung về AI automation rất thực tế. Đã áp dụng n8n workflow và tiết kiệm được 8 tiếng mỗi tuần."</p>
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-sm">HT</div>
               <div>
@@ -360,9 +443,10 @@ import ZaloFloat from "@/components/global/ZaloFloat.astro";
               </div>
             </div>
           </div>
-          <div class="bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+          <!-- Card 2 -->
+          <div class="flex-shrink-0 w-80 bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
             <div class="mb-4 text-yellow-400">★★★★★</div>
-            <p class="text-gray-700 dark:text-gray-300 mb-6">"Blog này là nguồn kiến thức marketing miễn phí tốt nhất bằng tiếng Việt mà tôi biết."</p>
+            <p class="text-gray-700 dark:text-gray-300 mb-6 text-sm">"Blog này là nguồn kiến thức marketing miễn phí tốt nhất bằng tiếng Việt mà tôi biết."</p>
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold text-sm">TL</div>
               <div>
@@ -371,9 +455,10 @@ import ZaloFloat from "@/components/global/ZaloFloat.astro";
               </div>
             </div>
           </div>
-          <div class="bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+          <!-- Card 3 -->
+          <div class="flex-shrink-0 w-80 bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
             <div class="mb-4 text-yellow-400">★★★★★</div>
-            <p class="text-gray-700 dark:text-gray-300 mb-6">"MiniCRM giúp phòng khám tôi quản lý 500+ bệnh nhân một cách dễ dàng. Support rất tận tình."</p>
+            <p class="text-gray-700 dark:text-gray-300 mb-6 text-sm">"MiniCRM giúp phòng khám tôi quản lý 500+ bệnh nhân một cách dễ dàng. Support rất tận tình."</p>
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center text-white font-bold text-sm">ĐM</div>
               <div>
@@ -382,6 +467,157 @@ import ZaloFloat from "@/components/global/ZaloFloat.astro";
               </div>
             </div>
           </div>
+          <!-- Card 4 -->
+          <div class="flex-shrink-0 w-80 bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6 text-sm">"Kiến thức về Deep Work đã giúp tôi cải thiện năng suất làm việc đáng kể."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center text-white font-bold text-sm">NA</div>
+              <div>
+                <div class="font-semibold text-sm">Ngọc Anh</div>
+                <div class="text-xs text-gray-500">Content Creator</div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 5 -->
+          <div class="flex-shrink-0 w-80 bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6 text-sm">"Các công cụ AI được giới thiệu rất hữu ích, giúp tôi tiết kiệm nhiều thời gian."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center text-white font-bold text-sm">MH</div>
+              <div>
+                <div class="font-semibold text-sm">Minh Hoàng</div>
+                <div class="text-xs text-gray-500">Digital Marketer</div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 6 -->
+          <div class="flex-shrink-0 w-80 bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6 text-sm">"Khóa học Automation Masterclass thực sự đáng tiền. Rất chi tiết và dễ hiểu."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-500 to-green-500 flex items-center justify-center text-white font-bold text-sm">TV</div>
+              <div>
+                <div class="font-semibold text-sm">Thanh Vân</div>
+                <div class="text-xs text-gray-500">Business Owner</div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 7 -->
+          <div class="flex-shrink-0 w-80 bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6 text-sm">"Tôi đã áp dụng chiến lược SEO từ blog và traffic tăng trưởng 50% sau 2 tháng."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-sm">QH</div>
+              <div>
+                <div class="font-semibold text-sm">Quang Huy</div>
+                <div class="text-xs text-gray-500">SEO Specialist</div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 8 -->
+          <div class="flex-shrink-0 w-80 bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6 text-sm">"Phong cách viết bài rất cuốn hút, không bị khô khan như các blog kỹ thuật khác."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white font-bold text-sm">MA</div>
+              <div>
+                <div class="font-semibold text-sm">Mai Anh</div>
+                <div class="text-xs text-gray-500">Copywriter</div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 9 -->
+          <div class="flex-shrink-0 w-80 bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6 text-sm">"Rất thích cách Bình Vương chia sẻ về tư duy làm việc và phát triển bản thân."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-bold text-sm">TD</div>
+              <div>
+                <div class="font-semibold text-sm">Tiến Dũng</div>
+                <div class="text-xs text-gray-500">Freelancer</div>
+              </div>
+            </div>
+          </div>
+          <!-- Duplicate for seamless loop -->
+          <div class="flex-shrink-0 w-80 bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6 text-sm">"Nội dung về AI automation rất thực tế. Đã áp dụng n8n workflow và tiết kiệm được 8 tiếng mỗi tuần."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-sm">HT</div>
+              <div>
+                <div class="font-semibold text-sm">Hoàng Tùng</div>
+                <div class="text-xs text-gray-500">Founder @ StartupXYZ</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex-shrink-0 w-80 bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6 text-sm">"Blog này là nguồn kiến thức marketing miễn phí tốt nhất bằng tiếng Việt mà tôi biết."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold text-sm">TL</div>
+              <div>
+                <div class="font-semibold text-sm">Thu Linh</div>
+                <div class="text-xs text-gray-500">Marketing Lead @ EduTech</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CASE STUDIES ========== -->
+    <section class="py-16 lg:py-24 bg-section-alt">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block px-3 py-1 bg-green-500/10 text-green-500 text-xs font-semibold rounded-full mb-3">CASE STUDIES</span>
+          <h2 class="text-2xl lg:text-3xl font-bold mb-3">Kết quả thực tế</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Case Study 1 -->
+          <a href="/case-study/phong-kham-abc/" class="group block bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl overflow-hidden hover:border-green-500/50 hover:shadow-xl transition-all">
+            <div class="h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80" alt="Case Study Y Tế" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <span class="px-3 py-1 bg-green-500/10 text-green-500 text-xs font-semibold rounded-full">Y TẾ</span>
+              <h3 class="text-xl font-bold mt-4 mb-3 group-hover:text-bv-red transition-colors">Phòng khám ABC</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">Tăng 200% lead trong 3 tháng với AI Chatbot</p>
+              <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                  <div class="text-2xl font-bold text-green-500">+200%</div>
+                  <div class="text-xs text-gray-500">Lead tăng</div>
+                </div>
+                <div>
+                  <div class="text-2xl font-bold text-green-500">-10h</div>
+                  <div class="text-xs text-gray-500">Tiết kiệm/tuần</div>
+                </div>
+              </div>
+              <span class="text-bv-red font-semibold text-sm">Đọc case study →</span>
+            </div>
+          </a>
+          <!-- Case Study 2 -->
+          <a href="/case-study/trung-tam-xyz/" class="group block bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl overflow-hidden hover:border-blue-500/50 hover:shadow-xl transition-all">
+            <div class="h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80" alt="Case Study Giáo Dục" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <span class="px-3 py-1 bg-blue-500/10 text-blue-500 text-xs font-semibold rounded-full">GIÁO DỤC</span>
+              <h3 class="text-xl font-bold mt-4 mb-3 group-hover:text-bv-red transition-colors">Trung tâm XYZ</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">Tự động hóa quy trình tuyển sinh</p>
+              <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                  <div class="text-2xl font-bold text-blue-500">+150%</div>
+                  <div class="text-xs text-gray-500">Đăng ký</div>
+                </div>
+                <div>
+                  <div class="text-2xl font-bold text-blue-500">5x</div>
+                  <div class="text-xs text-gray-500">ROI</div>
+                </div>
+              </div>
+              <span class="text-bv-red font-semibold text-sm">Đọc case study →</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -421,24 +657,37 @@ import ZaloFloat from "@/components/global/ZaloFloat.astro";
         </div>
       </div>
     </section>
-
-    <!-- ========== NEWSLETTER SECTION ========== -->
-    <section id="newsletter" class="py-12 bg-bv-red">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
-          <div class="text-3xl">📬</div>
-          <div class="text-left">
-            <h3 class="text-xl font-bold mb-1">Nhận bài viết mới mỗi tuần</h3>
-            <p class="text-white/80 text-sm">Tips về AI, Marketing và Automation • 1,000+ subscribers</p>
-          </div>
-          <a href="#" class="px-6 py-3 bg-white text-bv-red font-semibold rounded-lg hover:bg-gray-100 transition-colors whitespace-nowrap">
-            Đăng ký ngay →
-          </a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <Footer />
   <ZaloFloat />
 </BaseLayout>
+
+<style>
+  /* Infinite scroll animation for testimonials */
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-320px * 9 - 24px * 9));
+    }
+  }
+
+  .animate-scroll {
+    animation: scroll 45s linear infinite;
+  }
+
+  .animate-scroll:hover {
+    animation-play-state: paused;
+  }
+
+  /* Hide scrollbar utility */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+</style>
