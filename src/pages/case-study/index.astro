@@ -1,0 +1,123 @@
+---
+/**
+ * Case Studies Listing Page - Display all case studies
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/global/Header.astro";
+import Footer from "@/components/global/Footer.astro";
+import { getCollection } from "astro:content";
+
+// Get all case studies
+const caseStudies = await getCollection("case-studies");
+
+// Industry mapping
+const industryMap: Record<string, { label: string; color: string }> = {
+  healthcare: { label: "Y tế", color: "green" },
+  education: { label: "Giáo dục", color: "blue" },
+  sme: { label: "SME", color: "orange" },
+  "real-estate": { label: "Bất động sản", color: "purple" },
+  other: { label: "Khác", color: "gray" },
+};
+---
+
+<BaseLayout
+  title="Case Studies - Bình Vương"
+  description="Xem các dự án thực tế về AI Marketing và Automation cho doanh nghiệp Việt Nam."
+>
+  <Header />
+
+  <main class="min-h-screen bg-white dark:bg-charcoal">
+    <!-- Hero -->
+    <section class="bg-gradient-hero py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-block px-3 py-1 bg-green-500/10 text-green-500 text-xs font-semibold rounded-full mb-4">CASE STUDIES</span>
+        <h1 class="text-3xl lg:text-5xl font-bold mb-4">Kết quả thực tế</h1>
+        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          Xem cách các doanh nghiệp đã áp dụng AI và Automation để tăng trưởng
+        </p>
+      </div>
+    </section>
+
+    <!-- Case Studies Grid -->
+    <section class="py-12 lg:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {caseStudies.map((cs) => {
+            const industry = industryMap[cs.data.industry] || industryMap.other;
+            return (
+              <a
+                href={`/case-study/${cs.slug}/`}
+                class="group block bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl overflow-hidden hover:border-green-500/50 hover:shadow-xl transition-all"
+              >
+                <div class="h-48 overflow-hidden relative">
+                  <img
+                    src={cs.data.featuredImage}
+                    alt={cs.data.title}
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                  <span class={`absolute bottom-3 left-3 px-3 py-1 bg-${industry.color}-500 text-white text-xs font-semibold rounded-full`}>
+                    {industry.label}
+                  </span>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-2 group-hover:text-bv-red transition-colors">
+                    {cs.data.client}
+                  </h3>
+                  <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-2">
+                    {cs.data.challenge}
+                  </p>
+
+                  <!-- Results Preview -->
+                  <div class="grid grid-cols-2 gap-4 mb-4">
+                    {cs.data.results.slice(0, 2).map((result) => (
+                      <div>
+                        <div class={`text-xl font-bold text-${industry.color}-500`}>
+                          {result.change}
+                        </div>
+                        <div class="text-xs text-gray-500">{result.metric}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs text-gray-500">{cs.data.timeline}</span>
+                    <span class="text-bv-red font-semibold text-sm group-hover:underline">
+                      Xem chi tiết →
+                    </span>
+                  </div>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+
+        {caseStudies.length === 0 && (
+          <div class="text-center py-16">
+            <p class="text-gray-500">Chưa có case study nào.</p>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 bg-gray-50 dark:bg-charcoal-light/30">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-2xl lg:text-3xl font-bold mb-4">
+          Muốn có kết quả tương tự?
+        </h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-8">
+          Liên hệ để trao đổi về dự án của bạn
+        </p>
+        <a
+          href="/lien-he/"
+          class="inline-flex items-center gap-2 px-8 py-4 bg-bv-red hover:bg-bv-red-hover text-white font-semibold rounded-xl transition-all"
+        >
+          Liên hệ ngay
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
