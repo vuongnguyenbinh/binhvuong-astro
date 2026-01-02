@@ -173,43 +173,58 @@ import ZaloFloat from "@/components/global/ZaloFloat.astro";
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
           <span class="inline-block px-3 py-1 bg-purple-500/10 text-purple-500 text-xs font-semibold rounded-full mb-3">RESOURCE HUBS</span>
-          <h2 class="text-2xl lg:text-3xl font-bold mb-3">Học có hệ thống với Content Hubs</h2>
-          <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Các bộ tài liệu được sắp xếp theo lộ trình, giúp bạn học từ cơ bản đến nâng cao.
-          </p>
+          <h2 class="text-2xl lg:text-3xl font-bold mb-3">Trung tâm kiến thức</h2>
+          <p class="text-gray-600 dark:text-gray-400">Học theo chủ đề từ cơ bản đến nâng cao</p>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <!-- Hub 1 -->
-          <a href="/hub/ai-marketing-co-ban/" class="group block bg-white dark:bg-charcoal border border-gray-200 dark:border-white/5 rounded-2xl p-6 hover:border-bv-red/30 transition-all card-glow">
-            <div class="w-14 h-14 rounded-xl bg-purple-500/10 flex items-center justify-center text-2xl mb-4">🤖</div>
-            <h3 class="text-lg font-bold mb-2 group-hover:text-bv-red transition-colors">AI Marketing Fundamentals</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Lộ trình từ cơ bản đến nâng cao về AI trong Marketing.</p>
-            <div class="flex items-center gap-4 text-xs text-gray-500">
-              <span>12 bài</span>
-              <span>•</span>
-              <span>2.5 giờ đọc</span>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Hub 1: AI Marketing -->
+          <a href="/hub/ai-marketing-fundamentals/" class="group relative bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 hover:border-purple-500/50 hover:shadow-xl transition-all overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-purple-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
+            <div class="relative">
+              <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center mb-4 text-2xl">🤖</div>
+              <h3 class="font-bold text-lg mb-2 group-hover:text-purple-500 transition-colors">AI Marketing</h3>
+              <p class="text-sm text-gray-500 mb-3">Cơ bản đến nâng cao</p>
+              <span class="text-xs text-purple-500 font-medium">12 bài viết →</span>
             </div>
           </a>
-          <!-- Hub 2 -->
-          <a href="/hub/" class="group block bg-white dark:bg-charcoal border border-gray-200 dark:border-white/5 rounded-2xl p-6 hover:border-bv-red/30 transition-all card-glow">
-            <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center text-2xl mb-4">🔄</div>
-            <h3 class="text-lg font-bold mb-2 group-hover:text-bv-red transition-colors">Automation Playbook</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Tự động hóa quy trình doanh nghiệp với n8n, Make, Zapier.</p>
-            <div class="flex items-center gap-4 text-xs text-gray-500">
-              <span>8 bài</span>
-              <span>•</span>
-              <span>1.5 giờ đọc</span>
+          <!-- Hub 2: Automation -->
+          <a href="/hub/automation-playbook/" class="group relative bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 hover:border-orange-500/50 hover:shadow-xl transition-all overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-orange-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
+            <div class="relative">
+              <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center mb-4 text-2xl">⚡</div>
+              <h3 class="font-bold text-lg mb-2 group-hover:text-orange-500 transition-colors">Automation</h3>
+              <p class="text-sm text-gray-500 mb-3">Workflow tự động</p>
+              <span class="text-xs text-orange-500 font-medium">8 bài viết →</span>
             </div>
           </a>
-          <!-- Hub 3 -->
-          <a href="/hub/" class="group block bg-white dark:bg-charcoal border border-gray-200 dark:border-white/5 rounded-2xl p-6 hover:border-bv-red/30 transition-all card-glow">
-            <div class="w-14 h-14 rounded-xl bg-yellow-500/10 flex items-center justify-center text-2xl mb-4">🧘</div>
-            <h3 class="text-lg font-bold mb-2 group-hover:text-bv-red transition-colors">Deep Work System</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Xây dựng thói quen làm việc sâu và hiệu quả hơn.</p>
-            <div class="flex items-center gap-4 text-xs text-gray-500">
-              <span>6 bài</span>
-              <span>•</span>
-              <span>1 giờ đọc</span>
+          <!-- Hub 3: Deep Work -->
+          <a href="/hub/deep-work-system/" class="group relative bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 hover:border-yellow-500/50 hover:shadow-xl transition-all overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
+            <div class="relative">
+              <div class="w-12 h-12 bg-yellow-500/10 rounded-xl flex items-center justify-center mb-4 text-2xl">🎯</div>
+              <h3 class="font-bold text-lg mb-2 group-hover:text-yellow-600 transition-colors">Deep Work</h3>
+              <p class="text-sm text-gray-500 mb-3">Làm việc hiệu quả</p>
+              <span class="text-xs text-yellow-600 font-medium">6 bài viết →</span>
+            </div>
+          </a>
+          <!-- Hub 4: Content Marketing -->
+          <a href="/hub/content-marketing-mastery/" class="group relative bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 hover:border-green-500/50 hover:shadow-xl transition-all overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-green-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
+            <div class="relative">
+              <div class="w-12 h-12 bg-green-500/10 rounded-xl flex items-center justify-center mb-4 text-2xl">✍️</div>
+              <h3 class="font-bold text-lg mb-2 group-hover:text-green-500 transition-colors">Content</h3>
+              <p class="text-sm text-gray-500 mb-3">Viết content chất</p>
+              <span class="text-xs text-green-500 font-medium">10 bài viết →</span>
+            </div>
+          </a>
+          <!-- Hub 5: SEO -->
+          <a href="/hub/seo-cho-nguoi-moi/" class="group relative bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 hover:border-blue-500/50 hover:shadow-xl transition-all overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform"></div>
+            <div class="relative">
+              <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-4 text-2xl">🔍</div>
+              <h3 class="font-bold text-lg mb-2 group-hover:text-blue-500 transition-colors">SEO</h3>
+              <p class="text-sm text-gray-500 mb-3">Cho người mới</p>
+              <span class="text-xs text-blue-500 font-medium">15 bài viết →</span>
             </div>
           </a>
         </div>
@@ -266,34 +281,142 @@ import ZaloFloat from "@/components/global/ZaloFloat.astro";
       </div>
     </section>
 
+    <!-- ========== EBOOK SECTION ========== -->
+    <section class="py-16 lg:py-24 bg-section-accent">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative bg-white dark:bg-charcoal border border-gray-200 dark:border-white/10 rounded-3xl overflow-hidden shadow-2xl">
+          <div class="absolute top-0 right-0 w-96 h-96 bg-bv-red/10 rounded-full blur-[150px]"></div>
+          <div class="absolute bottom-0 left-0 w-80 h-80 bg-purple-500/10 rounded-full blur-[120px]"></div>
+          <div class="relative grid lg:grid-cols-2 gap-8 p-8 lg:p-16 items-center">
+            <div>
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-bv-red text-white text-sm font-semibold rounded-full mb-6">📥 EBOOK MIỄN PHÍ</span>
+              <h2 class="text-3xl lg:text-4xl font-bold mb-4">AI Marketing & Automation 2026</h2>
+              <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">Hướng dẫn từ A-Z. 50+ trang kiến thức thực chiến, 10 case study và template.</p>
+              <ul class="space-y-3 mb-8">
+                <li class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                  <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                  50+ trang kiến thức thực chiến
+                </li>
+                <li class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                  <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                  10 case study doanh nghiệp Việt Nam
+                </li>
+                <li class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                  <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                  Checklist và template kèm theo
+                </li>
+              </ul>
+              <form class="flex flex-col sm:flex-row gap-3">
+                <input type="email" placeholder="Email của bạn" class="flex-1 px-5 py-4 bg-gray-100 dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-bv-red transition-all" />
+                <button class="px-8 py-4 bg-bv-red hover:bg-bv-red-hover text-white font-semibold rounded-xl transition-all btn-glow">Tải miễn phí</button>
+              </form>
+            </div>
+            <div class="relative flex justify-center">
+              <div class="absolute inset-0 bg-gradient-to-br from-bv-red/20 to-purple-500/20 rounded-2xl blur-3xl scale-90"></div>
+              <div class="relative hover:scale-105 transition-transform duration-500">
+                <div class="relative w-64 lg:w-72">
+                  <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&q=80" class="w-full rounded-lg shadow-2xl" alt="Ebook" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-bv-red/90 via-bv-red/50 to-transparent rounded-lg flex flex-col justify-end p-6">
+                    <div class="text-white">
+                      <div class="text-xs font-medium opacity-80 mb-1">EBOOK 2026</div>
+                      <div class="text-lg font-bold leading-tight">AI Marketing & Automation</div>
+                      <div class="text-xs mt-2 opacity-80">by Bình Vương</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="absolute -top-4 -right-4 bg-yellow-400 text-charcoal px-4 py-2 rounded-full text-sm font-bold shadow-lg transform rotate-12">FREE</div>
+              </div>
+              <div class="absolute -bottom-4 -left-4 bg-white dark:bg-charcoal border border-gray-200 dark:border-white/10 rounded-xl px-4 py-3 shadow-lg">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">📥</span>
+                  <div>
+                    <span class="font-bold text-gray-900 dark:text-white">2,500+</span>
+                    <span class="text-sm text-gray-500 block">downloads</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="py-16 lg:py-24 bg-section-purple overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block px-3 py-1 bg-yellow-500/10 text-yellow-600 text-xs font-semibold rounded-full mb-3">TESTIMONIALS</span>
+          <h2 class="text-2xl lg:text-3xl font-bold mb-3">Người đọc nói gì</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6">"Nội dung về AI automation rất thực tế. Đã áp dụng n8n workflow và tiết kiệm được 8 tiếng mỗi tuần."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-sm">HT</div>
+              <div>
+                <div class="font-semibold text-sm">Hoàng Tùng</div>
+                <div class="text-xs text-gray-500">Founder @ StartupXYZ</div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6">"Blog này là nguồn kiến thức marketing miễn phí tốt nhất bằng tiếng Việt mà tôi biết."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold text-sm">TL</div>
+              <div>
+                <div class="font-semibold text-sm">Thu Linh</div>
+                <div class="text-xs text-gray-500">Marketing Lead @ EduTech</div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6 shadow-lg">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6">"MiniCRM giúp phòng khám tôi quản lý 500+ bệnh nhân một cách dễ dàng. Support rất tận tình."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center text-white font-bold text-sm">ĐM</div>
+              <div>
+                <div class="font-semibold text-sm">Dr. Đức Minh</div>
+                <div class="text-xs text-gray-500">Giám đốc @ Phòng khám ABC</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== ABOUT SECTION ========== -->
     <section class="py-16 lg:py-24 bg-white dark:bg-charcoal">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <span class="inline-block px-3 py-1 bg-bv-red/10 text-bv-red text-xs font-semibold rounded-full mb-4">VỀ TÔI</span>
-            <h2 class="text-2xl lg:text-3xl font-bold mb-6">Xin chào, tôi là Bình Vương</h2>
-            <p class="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
-              Với hơn 5 năm kinh nghiệm trong lĩnh vực Digital Marketing và AI, tôi đã giúp hàng trăm doanh nghiệp Việt Nam ứng dụng công nghệ vào marketing hiệu quả.
-            </p>
-            <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
-              Blog này là nơi tôi chia sẻ những kiến thức thực chiến, không lý thuyết suông - mọi thứ đều đã được kiểm chứng qua các dự án thực tế.
-            </p>
-            <div class="flex flex-wrap gap-4">
-              <div class="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-white/5 rounded-lg">
-                <span class="text-bv-red font-bold">300+</span>
-                <span class="text-sm text-gray-600 dark:text-gray-400">Doanh nghiệp tư vấn</span>
-              </div>
-              <div class="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-white/5 rounded-lg">
-                <span class="text-green-500 font-bold">1,000+</span>
-                <span class="text-sm text-gray-600 dark:text-gray-400">Subscribers</span>
-              </div>
+          <div class="relative flex justify-center order-2 lg:order-1">
+            <div class="absolute inset-0 bg-gradient-to-br from-bv-red/20 to-purple-500/20 rounded-full blur-3xl scale-75"></div>
+            <div class="relative w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-white dark:border-charcoal-light shadow-2xl">
+              <img src="/iconbinhvuong.png" alt="Bình Vương" class="w-full h-full object-cover" />
             </div>
           </div>
-          <div class="relative">
-            <div class="aspect-square rounded-2xl overflow-hidden border-4 border-white dark:border-charcoal-light shadow-2xl">
-              <img src="https://binhvuong.vn/wp-content/uploads/2025/10/BinhvuongAImarketingdedang.webp" alt="Bình Vương" class="w-full h-full object-cover" />
-            </div>
+          <div class="order-1 lg:order-2">
+            <span class="inline-block px-3 py-1 bg-bv-red/10 text-bv-red text-xs font-semibold rounded-full mb-4">VỀ TÔI</span>
+            <h2 class="text-3xl lg:text-4xl font-bold mb-6">Xin chào, tôi là Bình Vương</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+              Tôi từng làm agency marketing, ngày nào cũng ghi chép để làm việc tốt hơn. Rồi AI và automation đã thay đổi mọi thứ. Bây giờ tôi muốn chia sẻ những điều đó với bạn.
+            </p>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                <svg class="w-5 h-5 text-bv-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                6+ năm kinh nghiệm Marketing
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                <svg class="w-5 h-5 text-bv-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                Đã hỗ trợ 300+ doanh nghiệp
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                <svg class="w-5 h-5 text-bv-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                Founder ODigital Agency
+              </li>
+            </ul>
+            <a href="/ve-toi/" class="text-bv-red font-semibold hover:underline">Đọc thêm về tôi →</a>
           </div>
         </div>
       </div>
