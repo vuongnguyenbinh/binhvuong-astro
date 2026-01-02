@@ -155,7 +155,7 @@
 
         <!-- Theme Toggle -->
         <button
-          @click="$root.darkMode = !$root.darkMode"
+          @click="document.documentElement.classList.toggle('dark'); localStorage.setItem('darkMode', document.documentElement.classList.contains('dark'))"
           class="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:text-bv-red transition-colors"
           aria-label="Toggle dark mode"
         >
