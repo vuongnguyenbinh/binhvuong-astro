@@ -1,0 +1,232 @@
+---
+/**
+ * SearchDropdown - Pagefind-powered search with dropdown results
+ * Uses Alpine.js for interactivity, loads Pagefind dynamically
+ */
+---
+
+<div
+  class="relative"
+  x-data="searchDropdown()"
+  @click.outside="close()"
+  @keydown.escape.window="close()"
+>
+  <!-- Search Input -->
+  <div class="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg transition-all"
+       :class="{ 'ring-2 ring-bv-red/50 border-bv-red': isOpen }">
+    <svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+    </svg>
+    <input
+      type="text"
+      x-model="query"
+      @input.debounce.200ms="search()"
+      @focus="if (results.length > 0) isOpen = true"
+      @keydown.arrow-down.prevent="navigateDown()"
+      @keydown.arrow-up.prevent="navigateUp()"
+      @keydown.enter.prevent="selectResult()"
+      placeholder="Tìm kiếm..."
+      class="bg-transparent border-none outline-none text-sm w-32 lg:w-40 text-gray-700 dark:text-gray-300 placeholder-gray-400"
+      autocomplete="off"
+    />
+    <!-- Loading indicator -->
+    <svg x-show="isLoading" x-cloak class="w-4 h-4 text-bv-red animate-spin" fill="none" viewBox="0 0 24 24">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+    </svg>
+    <!-- Clear button -->
+    <button
+      x-show="query.length > 0"
+      x-cloak
+      @click="clear()"
+      class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Results Dropdown -->
+  <div
+    x-show="isOpen && (results.length > 0 || (query.length >= 2 && !isLoading))"
+    x-cloak
+    x-transition:enter="transition ease-out duration-150"
+    x-transition:enter-start="opacity-0 translate-y-1"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    x-transition:leave="transition ease-in duration-100"
+    x-transition:leave-start="opacity-100 translate-y-0"
+    x-transition:leave-end="opacity-0 translate-y-1"
+    class="absolute top-full left-0 right-0 mt-2 w-80 lg:w-96 bg-white dark:bg-charcoal border border-gray-200 dark:border-white/10 rounded-xl shadow-2xl overflow-hidden z-50"
+  >
+    <!-- Results List -->
+    <div x-show="results.length > 0" class="max-h-80 overflow-y-auto">
+      <template x-for="(result, index) in results" :key="result.id">
+        <a
+          :href="result.url"
+          class="block px-4 py-3 border-b border-gray-100 dark:border-white/5 last:border-0 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+          :class="{ 'bg-gray-50 dark:bg-white/5': selectedIndex === index }"
+          @mouseenter="selectedIndex = index"
+        >
+          <div class="flex items-start gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span
+                  class="px-2 py-0.5 text-[10px] font-semibold uppercase rounded"
+                  :class="getTypeBadgeClass(result.meta?.type)"
+                  x-text="getTypeLabel(result.meta?.type)"
+                ></span>
+              </div>
+              <h4 class="font-semibold text-sm text-gray-900 dark:text-white truncate" x-text="result.meta?.title || 'Untitled'"></h4>
+              <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 mt-1" x-html="result.excerpt"></p>
+            </div>
+          </div>
+        </a>
+      </template>
+    </div>
+
+    <!-- No Results -->
+    <div x-show="results.length === 0 && query.length >= 2 && !isLoading" class="px-4 py-8 text-center">
+      <svg class="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <p class="text-sm text-gray-500 dark:text-gray-400">Không tìm thấy kết quả cho "<span class="font-medium" x-text="query"></span>"</p>
+    </div>
+
+    <!-- Footer -->
+    <div x-show="results.length > 0" class="px-4 py-2 bg-gray-50 dark:bg-white/5 border-t border-gray-100 dark:border-white/5">
+      <div class="flex items-center justify-between text-xs text-gray-400">
+        <span><span x-text="results.length"></span> kết quả</span>
+        <span class="flex items-center gap-2">
+          <kbd class="px-1.5 py-0.5 bg-gray-200 dark:bg-white/10 rounded text-[10px]">↑↓</kbd>
+          <span>di chuyển</span>
+          <kbd class="px-1.5 py-0.5 bg-gray-200 dark:bg-white/10 rounded text-[10px]">Enter</kbd>
+          <span>chọn</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  // Load Pagefind dynamically
+  let pagefind = null;
+
+  async function loadPagefind() {
+    if (pagefind) return pagefind;
+    try {
+      // @ts-ignore - Pagefind is generated at build time
+      pagefind = await import('/pagefind/pagefind.js');
+      await pagefind.init();
+      return pagefind;
+    } catch (e) {
+      console.warn('Pagefind not loaded:', e);
+      return null;
+    }
+  }
+
+  // Alpine.js component
+  document.addEventListener('alpine:init', () => {
+    window.Alpine.data('searchDropdown', () => ({
+      query: '',
+      results: [],
+      isOpen: false,
+      isLoading: false,
+      selectedIndex: -1,
+
+      async search() {
+        if (this.query.length < 2) {
+          this.results = [];
+          this.isOpen = false;
+          return;
+        }
+
+        this.isLoading = true;
+        this.isOpen = true;
+
+        try {
+          const pf = await loadPagefind();
+          if (!pf) {
+            this.isLoading = false;
+            return;
+          }
+
+          const search = await pf.search(this.query);
+          const results = await Promise.all(
+            search.results.slice(0, 5).map((r) => r.data())
+          );
+
+          this.results = results;
+          this.selectedIndex = -1;
+        } catch (e) {
+          console.error('Search error:', e);
+        } finally {
+          this.isLoading = false;
+        }
+      },
+
+      close() {
+        this.isOpen = false;
+        this.selectedIndex = -1;
+      },
+
+      clear() {
+        this.query = '';
+        this.results = [];
+        this.isOpen = false;
+        this.selectedIndex = -1;
+      },
+
+      navigateDown() {
+        if (this.selectedIndex < this.results.length - 1) {
+          this.selectedIndex++;
+        }
+      },
+
+      navigateUp() {
+        if (this.selectedIndex > 0) {
+          this.selectedIndex--;
+        }
+      },
+
+      selectResult() {
+        if (this.selectedIndex >= 0 && this.results[this.selectedIndex]) {
+          window.location.href = this.results[this.selectedIndex].url;
+        }
+      },
+
+      getTypeBadgeClass(type) {
+        const classes = {
+          'blog': 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400',
+          'course': 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400',
+          'tool': 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400',
+          'case-study': 'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400',
+          'hub': 'bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-400',
+        };
+        return classes[type] || 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-400';
+      },
+
+      getTypeLabel(type) {
+        const labels = {
+          'blog': 'Blog',
+          'course': 'Khóa học',
+          'tool': 'Tool',
+          'case-study': 'Case Study',
+          'hub': 'Hub',
+        };
+        return labels[type] || type || 'Bài viết';
+      },
+    }));
+  });
+</script>
+
+<style>
+  [x-cloak] { display: none !important; }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
