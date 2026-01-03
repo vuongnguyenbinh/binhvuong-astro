@@ -1,15 +1,10 @@
 import { config, fields, collection } from "@keystatic/core";
 
 export default config({
-  storage:
-    process.env.NODE_ENV === "production"
-      ? {
-          kind: "github",
-          repo: "vuongnguyenbinh/binhvuongvn",
-        }
-      : {
-          kind: "local",
-        },
+  // Using local mode - edit content then git push to deploy
+  storage: {
+    kind: "local",
+  },
   ui: {
     brand: {
       name: "Bình Vương CMS",
