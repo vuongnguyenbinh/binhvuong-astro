@@ -6,9 +6,10 @@
 ┌─────────────────────────────────────────────────────────────┐
 │  HOME SERVER (cms.binhvuong.ai.vn)                          │
 │  ├── Keystatic CMS - Local Mode (PM2, port 3004)            │
+│  ├── Auto-Push Service (PM2) - watches content changes      │
 │  └── Cloudflare Tunnel → https://cms.binhvuong.ai.vn        │
 └─────────────────┬───────────────────────────────────────────┘
-                  │ Edit content → git commit → git push
+                  │ Auto-push (5s debounce)
                   ▼
 ┌─────────────────────────────────────────────────────────────┐
 │  GitHub (vuongnguyenbinh/binhvuongvn)                       │
@@ -39,20 +40,50 @@
 - Node.js 20+
 - PM2
 - Cloudflare Tunnel (cloudflared)
+- inotify-tools (for auto-push)
+
+### Install Dependencies
+
+```bash
+sudo apt install inotify-tools
+```
 
 ### CMS Mode
 
 Keystatic runs in **local mode** - no GitHub OAuth required. Content is saved directly to the filesystem.
 
-### Start CMS
+### Start Services
 
 ```bash
 cd /home/binhvuong/projects/binhvuongaiblog
 
+# Start CMS
 pm2 start "npm run dev -- --port 3004" --name keystatic-cms \
   --cwd /home/binhvuong/projects/binhvuongaiblog
 
+# Start Auto-Push Service
+pm2 start scripts/auto-push.sh --name auto-push --interpreter bash
+
 pm2 save
+```
+
+### Auto-Push Service
+
+Location: `scripts/auto-push.sh`
+
+Watches `src/content/` for changes and automatically:
+
+1. Waits 5 seconds (debounce for batch edits)
+2. Commits changes with timestamp
+3. Pushes to GitHub
+4. Triggers webhook deploy
+
+```bash
+# Check auto-push logs
+pm2 logs auto-push --lines 20
+
+# Restart auto-push
+pm2 restart auto-push
 ```
 
 ### Cloudflare Tunnel Config
@@ -69,10 +100,10 @@ ingress:
   - service: http_status:404
 ```
 
-### Restart CMS
+### Restart Services
 
 ```bash
-pm2 restart keystatic-cms
+pm2 restart keystatic-cms auto-push
 ```
 
 ## VPS Setup (Production Site)
@@ -203,47 +234,58 @@ npm run build
 
 ## Workflow
 
-### Content Editing Flow (Local Mode)
+### Automated Flow (Default)
+
+```
+CMS Edit → Save → Auto-push (5s) → GitHub → Webhook → VPS Deploy
+```
 
 1. Access CMS at https://cms.binhvuong.ai.vn/keystatic
 2. Create/edit content (no login required)
-3. Changes saved to local filesystem
-4. Push changes to trigger deploy:
-   ```bash
-   cd /home/binhvuong/projects/binhvuongaiblog
-   git add .
-   git commit -m "content: update blog post"
-   git push binhvuongvn master
-   ```
-5. GitHub webhook triggers VPS auto-deploy
-6. Site updated at https://binhvuong.vn
+3. Save changes - auto-push detects and commits
+4. GitHub webhook triggers VPS auto-deploy
+5. Site updated at https://binhvuong.vn (~30s total)
 
-### Quick Deploy Command
+### Manual Push (if auto-push disabled)
 
 ```bash
-# One-liner to commit and push all changes
+cd /home/binhvuong/projects/binhvuongaiblog
 git add . && git commit -m "content: update" && git push binhvuongvn master
 ```
 
-### Manual Deployment
+### Manual VPS Deploy
 
 ```bash
-# Trigger deploy manually on VPS
 ssh -i ~/.ssh/vps_binhvuong root@103.97.125.186 \
   'bash /root/apps/webhook/deploy-blog.sh'
 ```
+
+## PM2 Services
+
+| Service       | Purpose                  | Command                     |
+| ------------- | ------------------------ | --------------------------- |
+| keystatic-cms | CMS server (port 3004)   | `pm2 restart keystatic-cms` |
+| auto-push     | Auto commit/push on save | `pm2 restart auto-push`     |
 
 ## Troubleshooting
 
 ### CMS not accessible
 
 ```bash
-# Check PM2 status
 pm2 status keystatic-cms
 pm2 logs keystatic-cms --lines 20
-
-# Restart CMS
 pm2 restart keystatic-cms
+```
+
+### Auto-push not working
+
+```bash
+pm2 status auto-push
+pm2 logs auto-push --lines 20
+pm2 restart auto-push
+
+# Check if inotify-tools installed
+which inotifywait
 ```
 
 ### Webhook not triggering
@@ -264,22 +306,14 @@ ssh -i ~/.ssh/vps_binhvuong root@103.97.125.186 \
 ### SSL Certificate Issues
 
 ```bash
-# Check certificates
-ssh -i ~/.ssh/vps_binhvuong root@103.97.125.186 \
-  'certbot certificates'
-
-# Renew certificates
-ssh -i ~/.ssh/vps_binhvuong root@103.97.125.186 \
-  'certbot renew'
+ssh -i ~/.ssh/vps_binhvuong root@103.97.125.186 'certbot certificates'
+ssh -i ~/.ssh/vps_binhvuong root@103.97.125.186 'certbot renew'
 ```
 
 ### NGINX Issues
 
 ```bash
-# Test config
 ssh -i ~/.ssh/vps_binhvuong root@103.97.125.186 'nginx -t'
-
-# Reload NGINX
 ssh -i ~/.ssh/vps_binhvuong root@103.97.125.186 'systemctl reload nginx'
 ```
 
@@ -288,6 +322,7 @@ ssh -i ~/.ssh/vps_binhvuong root@103.97.125.186 'systemctl reload nginx'
 | File              | Location                                     | Purpose            |
 | ----------------- | -------------------------------------------- | ------------------ |
 | SSH Key (VPS)     | `~/.ssh/vps_binhvuong`                       | Access to VPS      |
+| Auto-push script  | `scripts/auto-push.sh`                       | Auto commit/push   |
 | Cloudflare Tunnel | `/etc/cloudflared/config.yml`                | CMS tunnel config  |
 | NGINX (site)      | `/etc/nginx/sites-available/binhvuong.vn`    | Static site config |
 | NGINX (webhook)   | `/etc/nginx/sites-available/go.binhvuong.vn` | Webhook proxy      |
