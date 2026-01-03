@@ -1,0 +1,156 @@
+---
+/**
+ * Tools Listing Page - Display all tools with category filters
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/global/Header.astro";
+import Footer from "@/components/global/Footer.astro";
+import { getCollection } from "astro:content";
+
+// Get all tools
+const tools = await getCollection("tools");
+
+// Type mapping for display
+const typeMap: Record<string, { label: string; icon: string }> = {
+  extensions: { label: "Extensions", icon: "🔌" },
+  crm: { label: "CRM & Business", icon: "💼" },
+  seo: { label: "SEO", icon: "🔍" },
+  productivity: { label: "Productivity", icon: "⚡" },
+};
+
+// Get unique types from tools
+const types = [...new Set(tools.map((tool) => tool.data.type))];
+---
+
+<BaseLayout
+  title="AI & Tools - Bình Vương"
+  description="Bộ công cụ và tiện ích giúp bạn tối ưu hóa quy trình làm việc và tăng năng suất."
+>
+  <Header />
+
+  <main class="min-h-screen bg-white dark:bg-charcoal">
+    <!-- Page Header -->
+    <section class="bg-gray-50 dark:bg-charcoal-light/30 border-b border-gray-200 dark:border-white/5 py-12 lg:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-3xl lg:text-4xl font-bold mb-4">AI & Tools</h1>
+        <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          Bộ công cụ và tiện ích giúp bạn tối ưu hóa quy trình làm việc và tăng năng suất.
+        </p>
+      </div>
+    </section>
+
+    <!-- Tools Grid -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2 mb-12 justify-center">
+        <a
+          href="/tools/"
+          class="px-4 py-2 bg-bv-red text-white rounded-full text-sm font-medium"
+        >
+          Tất cả
+        </a>
+        {types.map((type) => {
+          const typeInfo = typeMap[type];
+          return (
+            <button
+              class="px-4 py-2 bg-white dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 rounded-full text-sm font-medium transition-colors"
+              data-filter={type}
+            >
+              {typeInfo?.icon} {typeInfo?.label || type}
+            </button>
+          );
+        })}
+      </div>
+
+      <!-- Tools Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {tools.map((tool) => (
+          <a
+            href={`/tools/${tool.slug}/`}
+            class="group bg-white dark:bg-charcoal border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden hover:border-bv-red/30 transition-all hover:shadow-xl flex flex-col"
+            data-type={tool.data.type}
+          >
+            <div class="relative w-full aspect-video overflow-hidden border-b border-gray-100 dark:border-white/5">
+              <img
+                src={tool.data.featuredImage}
+                alt={tool.data.title}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute top-3 right-3">
+                {tool.data.pricing?.isFree ? (
+                  <span class="px-2 py-1 bg-white/90 dark:bg-charcoal/90 backdrop-blur text-green-700 dark:text-green-400 text-xs font-bold rounded shadow-sm">
+                    Free
+                  </span>
+                ) : (
+                  <span class="px-2 py-1 bg-white/90 dark:bg-charcoal/90 backdrop-blur text-gray-700 dark:text-gray-300 text-xs font-bold rounded shadow-sm">
+                    {tool.data.pricing?.price}
+                  </span>
+                )}
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-xl">{tool.data.icon}</span>
+                <h3 class="text-lg font-bold group-hover:text-bv-red transition-colors">
+                  {tool.data.title}
+                </h3>
+              </div>
+              <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 flex-1 line-clamp-2">
+                {tool.data.description}
+              </p>
+              <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-white/5 mt-auto">
+                <div class="flex items-center gap-1 text-sm text-gray-500">
+                  {tool.data.installs && (
+                    <>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                      </svg>
+                      <span>{tool.data.installs}</span>
+                    </>
+                  )}
+                </div>
+                <span class="text-sm font-semibold text-bv-red group-hover:underline">
+                  {tool.data.demoUrl ? "Dùng thử →" : "Xem chi tiết →"}
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      {tools.length === 0 && (
+        <div class="text-center py-16">
+          <p class="text-gray-500">Chưa có công cụ nào.</p>
+        </div>
+      )}
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gray-50 dark:bg-charcoal-light/30">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-2xl font-bold mb-4">Bạn cần công cụ tùy chỉnh?</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-xl mx-auto">
+          Liên hệ với mình để được tư vấn và xây dựng giải pháp phù hợp với nhu cầu kinh doanh của bạn.
+        </p>
+        <a
+          href="https://zalo.me/0963738833"
+          target="_blank"
+          class="inline-flex items-center gap-2 px-6 py-3 bg-bv-red hover:bg-bv-red-hover text-white font-semibold rounded-xl transition-all"
+        >
+          💬 Liên hệ tư vấn
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

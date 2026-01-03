@@ -151,7 +151,222 @@ function formatPrice(price: number): string {
         </div>
       </div>
     </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white dark:bg-charcoal overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-bold mb-10 text-center">Học viên nói gì?</h2>
+        <div class="flex gap-6 testimonial-track">
+          <div class="flex-shrink-0 w-full md:w-[calc(33.333%-16px)] bg-gray-50 dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6">
+              "Nội dung về AI automation rất thực tế. Đã áp dụng n8n workflow và tiết kiệm được 8 tiếng mỗi tuần."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-sm">
+                HT
+              </div>
+              <div>
+                <div class="font-semibold text-sm">Hoàng Tùng</div>
+                <div class="text-xs text-gray-500">Founder @ StartupXYZ</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex-shrink-0 w-full md:w-[calc(33.333%-16px)] bg-gray-50 dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6">
+              "Blog này là nguồn kiến thức marketing miễn phí tốt nhất bằng tiếng Việt mà tôi biết."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold text-sm">
+                TL
+              </div>
+              <div>
+                <div class="font-semibold text-sm">Thu Linh</div>
+                <div class="text-xs text-gray-500">Marketing Lead @ EduTech</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex-shrink-0 w-full md:w-[calc(33.333%-16px)] bg-gray-50 dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6">
+              "MiniCRM giúp phòng khám tôi quản lý 500+ bệnh nhân một cách dễ dàng. Support rất tận tình."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center text-white font-bold text-sm">
+                ĐM
+              </div>
+              <div>
+                <div class="font-semibold text-sm">Dr. Đức Minh</div>
+                <div class="text-xs text-gray-500">Giám đốc @ Phòng khám ABC</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex-shrink-0 w-full md:w-[calc(33.333%-16px)] bg-gray-50 dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6">
+              "Kiến thức về Deep Work đã giúp tôi cải thiện năng suất làm việc đáng kể."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center text-white font-bold text-sm">
+                NA
+              </div>
+              <div>
+                <div class="font-semibold text-sm">Ngọc Anh</div>
+                <div class="text-xs text-gray-500">Content Creator</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex-shrink-0 w-full md:w-[calc(33.333%-16px)] bg-gray-50 dark:bg-charcoal-light/50 border border-gray-200 dark:border-white/5 rounded-2xl p-6">
+            <div class="mb-4 text-yellow-400">★★★★★</div>
+            <p class="text-gray-700 dark:text-gray-300 mb-6">
+              "Khóa học Automation Masterclass thực sự đáng tiền. Rất chi tiết và dễ hiểu."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-500 to-green-500 flex items-center justify-center text-white font-bold text-sm">
+                TV
+              </div>
+              <div>
+                <div class="font-semibold text-sm">Thanh Vân</div>
+                <div class="text-xs text-gray-500">Business Owner</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 bg-gray-50 dark:bg-charcoal-light/30">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-bold mb-10 text-center">Câu hỏi thường gặp</h2>
+        <div class="space-y-4" x-data="{ active: null }">
+          <div class="border border-gray-200 dark:border-white/10 rounded-xl overflow-hidden bg-white dark:bg-charcoal">
+            <button
+              @click="active = active === 1 ? null : 1"
+              class="flex items-center justify-between w-full p-4 text-left font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+            >
+              <span>Hình thức học như thế nào?</span>
+              <svg
+                class="w-5 h-5 transition-transform"
+                :class="{'rotate-180': active === 1}"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              x-show="active === 1"
+              x-transition
+              class="p-4 text-gray-600 dark:text-gray-400 border-t border-gray-200 dark:border-white/10"
+            >
+              Học qua video quay sẵn trên nền tảng website, bạn có thể học bất cứ lúc nào, ở đâu. Tài khoản được bảo lưu trọn đời.
+            </div>
+          </div>
+          <div class="border border-gray-200 dark:border-white/10 rounded-xl overflow-hidden bg-white dark:bg-charcoal">
+            <button
+              @click="active = active === 2 ? null : 2"
+              class="flex items-center justify-between w-full p-4 text-left font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+            >
+              <span>Có được hỗ trợ sau khóa học không?</span>
+              <svg
+                class="w-5 h-5 transition-transform"
+                :class="{'rotate-180': active === 2}"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              x-show="active === 2"
+              x-transition
+              class="p-4 text-gray-600 dark:text-gray-400 border-t border-gray-200 dark:border-white/10"
+            >
+              Có, bạn sẽ được tham gia vào nhóm kín Zalo/Facebook để được giảng viên và đội ngũ support hỗ trợ giải đáp thắc mắc.
+            </div>
+          </div>
+          <div class="border border-gray-200 dark:border-white/10 rounded-xl overflow-hidden bg-white dark:bg-charcoal">
+            <button
+              @click="active = active === 3 ? null : 3"
+              class="flex items-center justify-between w-full p-4 text-left font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+            >
+              <span>Người mới bắt đầu có học được không?</span>
+              <svg
+                class="w-5 h-5 transition-transform"
+                :class="{'rotate-180': active === 3}"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              x-show="active === 3"
+              x-transition
+              class="p-4 text-gray-600 dark:text-gray-400 border-t border-gray-200 dark:border-white/10"
+            >
+              Hoàn toàn được. Các khóa học được thiết kế từ cơ bản đến nâng cao, cầm tay chỉ việc, phù hợp với cả người chưa biết gì về công nghệ.
+            </div>
+          </div>
+          <div class="border border-gray-200 dark:border-white/10 rounded-xl overflow-hidden bg-white dark:bg-charcoal">
+            <button
+              @click="active = active === 4 ? null : 4"
+              class="flex items-center justify-between w-full p-4 text-left font-medium hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+            >
+              <span>Có chính sách hoàn tiền không?</span>
+              <svg
+                class="w-5 h-5 transition-transform"
+                :class="{'rotate-180': active === 4}"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              x-show="active === 4"
+              x-transition
+              class="p-4 text-gray-600 dark:text-gray-400 border-t border-gray-200 dark:border-white/10"
+            >
+              Có, hoàn tiền 100% trong vòng 7 ngày nếu bạn không hài lòng với khóa học. Không cần lý do.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <Footer />
 </BaseLayout>
+
+<style>
+  .testimonial-track {
+    animation: scroll 30s linear infinite;
+  }
+
+  .testimonial-track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-100% / 2));
+    }
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
