@@ -45,6 +45,9 @@ const relatedPosts = allPosts
   description={post.data.excerpt}
   ogImage={post.data.featuredImage}
 >
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress" id="readingProgress" style="width: 0%"></div>
+
   <Header />
 
   <main class="min-h-screen bg-white dark:bg-charcoal">
@@ -302,6 +305,24 @@ const relatedPosts = allPosts
 </BaseLayout>
 
 <style>
+  /* Reading progress bar */
+  .reading-progress {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    height: 3px;
+    background: #da251d;
+    z-index: 100;
+    transition: width 0.1s;
+  }
+
+  @media (min-width: 1024px) {
+    .reading-progress {
+      top: 80px;
+    }
+  }
+
+  /* Hide scrollbar for TOC */
   .hide-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -309,47 +330,194 @@ const relatedPosts = allPosts
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* Line clamp */
   .line-clamp-2 {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
+  /* TOC styles */
+  .toc-link {
+    border-left: 2px solid transparent;
+  }
+  .toc-link:hover,
   .toc-link.active {
-    @apply text-bv-red border-l-2 border-bv-red;
+    border-color: #da251d;
+    color: #da251d;
+  }
+
+  /* Prose styles */
+  :global(.prose h2) {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  :global(.prose h3) {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  :global(.prose p) {
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+  }
+
+  :global(.prose ul),
+  :global(.prose ol) {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+  }
+
+  :global(.prose li) {
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+  }
+
+  :global(.prose blockquote) {
+    border-left: 4px solid #da251d;
+    padding-left: 1rem;
+    font-style: italic;
+    margin: 1.5rem 0;
+    background: rgba(218, 37, 29, 0.05);
+    padding: 1rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  :global(.prose code) {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+  }
+
+  :global(.dark .prose code) {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  :global(.prose pre) {
+    background: #1e1e2a;
+    color: #e5e7eb;
+    padding: 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  :global(.prose img) {
+    border-radius: 12px;
+    margin: 2rem 0;
+  }
+
+  :global(.prose a) {
+    color: #da251d;
+    text-decoration: underline;
+  }
+
+  :global(.prose a:hover) {
+    color: #ef4444;
+  }
+
+  /* Callout boxes */
+  :global(.callout) {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+  }
+
+  :global(.callout-info) {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+  }
+
+  :global(.dark .callout-info) {
+    background: rgba(59, 130, 246, 0.1);
+  }
+
+  :global(.callout-warning) {
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+  }
+
+  :global(.dark .callout-warning) {
+    background: rgba(245, 158, 11, 0.1);
+  }
+
+  :global(.callout-tip) {
+    background: #d1fae5;
+    border-left: 4px solid #10b981;
+  }
+
+  :global(.dark .callout-tip) {
+    background: rgba(16, 185, 129, 0.1);
   }
 </style>
 
-<script>
+<script is:inline>
+  // Reading progress bar
+  window.addEventListener('scroll', function() {
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = (window.scrollY / docHeight) * 100;
+    var progressBar = document.getElementById('readingProgress');
+    if (progressBar) {
+      progressBar.style.width = progress + '%';
+    }
+  });
+
   // Generate TOC from article headings
-  document.addEventListener('DOMContentLoaded', () => {
-    const article = document.getElementById('article-content');
-    const toc = document.getElementById('toc');
+  document.addEventListener('DOMContentLoaded', function() {
+    var article = document.getElementById('article-content');
+    var toc = document.getElementById('toc');
     if (!article || !toc) return;
 
-    const headings = article.querySelectorAll('h2, h3');
-    headings.forEach((heading, index) => {
+    var headings = article.querySelectorAll('h2, h3');
+    headings.forEach(function(heading, index) {
       if (!heading.id) {
-        heading.id = `heading-${index}`;
+        heading.id = 'heading-' + index;
       }
-      const link = document.createElement('a');
-      link.href = `#${heading.id}`;
+      var link = document.createElement('a');
+      link.href = '#' + heading.id;
       link.textContent = heading.textContent;
-      link.className = `toc-link block py-2 pl-3 text-gray-600 dark:text-gray-400 hover:text-bv-red transition-colors ${heading.tagName === 'H3' ? 'pl-6 text-sm' : ''}`;
+      link.className = 'toc-link block py-2 pl-3 text-gray-600 dark:text-gray-400 hover:text-bv-red transition-colors ' + (heading.tagName === 'H3' ? 'pl-6 text-sm' : '');
       toc.appendChild(link);
     });
 
-    // Highlight active TOC item on scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          document.querySelectorAll('.toc-link').forEach(link => link.classList.remove('active'));
-          const activeLink = document.querySelector(`.toc-link[href="#${entry.target.id}"]`);
-          if (activeLink) activeLink.classList.add('active');
+    // TOC active state on scroll
+    var tocLinks = document.querySelectorAll('.toc-link');
+    window.addEventListener('scroll', function() {
+      var current = '';
+      headings.forEach(function(section) {
+        var sectionTop = section.getBoundingClientRect().top + window.scrollY - 150;
+        if (window.scrollY >= sectionTop) {
+          current = section.id || '';
         }
       });
-    }, { rootMargin: '-100px 0px -66%' });
+      tocLinks.forEach(function(link) {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
 
-    headings.forEach(heading => observer.observe(heading));
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        var href = a.getAttribute('href');
+        if (href) {
+          var target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
   });
 </script>
