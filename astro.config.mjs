@@ -28,6 +28,9 @@ export default defineConfig({
     build: {
       cssMinify: true,
     },
+    server: {
+      allowedHosts: ["cms.binhvuong.ai.vn"],
+    },
   },
   trailingSlash: "ignore",
   server: {
