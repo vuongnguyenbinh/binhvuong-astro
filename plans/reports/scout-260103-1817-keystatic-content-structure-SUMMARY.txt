@@ -1,0 +1,74 @@
+KEYSTATIC INTEGRATION - CONTENT STRUCTURE ANALYSIS
+===================================================
+
+MASTER CONFIG FILE:
+  /home/binhvuong/projects/binhvuongaiblog/src/content/config.ts
+
+COLLECTIONS (5 Total):
+  1. posts - Blog articles (9 files in 6 categories)
+  2. courses - Training courses (2 files)
+  3. tools - Software tools/extensions (3 files)
+  4. case-studies - Client case studies (3 files)
+  5. hubs - Learning guides/hubs (3 files)
+
+CONTENT STRUCTURE:
+  src/content/
+  ├── config.ts (MAIN SCHEMA)
+  ├── posts/ (9 files)
+  │   ├── ai-automation/
+  │   ├── marketing/
+  │   ├── content/
+  │   ├── quan-ly-van-hanh/
+  │   ├── deepwork/
+  │   └── reviews-sach/
+  ├── courses/ (2 files)
+  ├── tools/ (3 files)
+  ├── hubs/ (3 files)
+  └── case-studies/ (3 files)
+
+KEY SCHEMA FIELDS BY COLLECTION:
+
+POSTS:
+  Required: title, excerpt, category, featuredImage, publishDate, readingTime, tags, seo
+  Optional: updatedDate, relatedPosts, contentUpgrade
+
+COURSES:
+  Required: title, description, price, currency, featuredImage, curriculum, instructor, testimonials, faq, features, externalUrl
+  Optional: originalPrice, previewVideo, guarantee
+
+TOOLS:
+  Required: title, description, type, icon, featuredImage, features, pricing
+  Optional: screenshots, demoUrl, downloadUrl, chromeStoreUrl, installs, reviews, relatedPosts
+
+CASE-STUDIES:
+  Required: title, client, industry, featuredImage, challenge, solution, results, timeline, services
+  Optional: clientLogo, testimonial
+
+HUBS:
+  Required: title, description, icon, featuredImage, chapters, totalReadingTime
+  Optional: leadMagnet, relatedHubs
+
+FRAMEWORKS & SETUP:
+  - Astro 5 (SSG)
+  - Content Collections (Astro native)
+  - Zod validation for schemas
+  - Tailwind CSS + Alpine.js
+  - Deployment: Cloudflare Pages
+  - Site URL: https://binhvuong.vn
+
+STATUS:
+  ✓ Content Collections properly configured
+  ✓ Schemas validated with Zod
+  ✓ 17 content files exist with proper frontmatter
+  ✓ Ready for Keystatic integration
+  ✗ No CMS currently installed (manual editing only)
+
+NEXT STEPS FOR KEYSTATIC:
+  1. Create keystatic.config.ts with schema mappings
+  2. Install @keystatic/core package
+  3. Configure GitHub storage backend
+  4. Add Keystatic UI route to Astro
+  5. Map frontmatter fields to Keystatic form inputs
+
+REPORT LOCATION:
+  /home/binhvuong/projects/binhvuongaiblog/plans/reports/scout-260103-1817-keystatic-content-structure.md
