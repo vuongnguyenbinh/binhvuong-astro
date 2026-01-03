@@ -1,6 +1,6 @@
 ---
 /**
- * Hub Detail Page - Display learning hub with chapters
+ * Hub Detail Page - Display learning hub with chapters and sidebar
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/global/Header.astro";
@@ -17,6 +17,9 @@ export async function getStaticPaths() {
 
 const { hub } = Astro.props;
 const { Content } = await render(hub);
+
+// Calculate stats
+const chaptersCount = hub.data.chapters?.length || 0;
 ---
 
 <BaseLayout
@@ -27,51 +30,164 @@ const { Content } = await render(hub);
   <Header />
 
   <main class="min-h-screen bg-white dark:bg-charcoal">
-    <!-- Hero -->
-    <section class="bg-gradient-hero py-12 lg:py-20">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center">
-          <span class="text-5xl mb-4 block">{hub.data.icon}</span>
-          <h1 class="text-3xl lg:text-4xl font-bold mb-4">{hub.data.title}</h1>
-          <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-6">
-            {hub.data.description}
-          </p>
-          {hub.data.totalReadingTime && (
-            <span class="inline-flex items-center gap-2 px-4 py-2 bg-purple-500/10 text-purple-500 rounded-full text-sm font-medium">
-              ⏱️ {hub.data.totalReadingTime}
-            </span>
-          )}
-        </div>
+    <!-- Breadcrumb -->
+    <div class="bg-gray-50 dark:bg-charcoal-light border-b border-gray-200 dark:border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <nav class="flex items-center gap-2 text-sm">
+          <a href="/" class="text-gray-500 hover:text-bv-red transition-colors">Trang chủ</a>
+          <span class="text-gray-400">/</span>
+          <a href="/hub/" class="text-gray-500 hover:text-bv-red transition-colors">Knowledge Hub</a>
+          <span class="text-gray-400">/</span>
+          <span class="text-gray-700 dark:text-gray-300 truncate max-w-[200px]">{hub.data.title}</span>
+        </nav>
       </div>
-    </section>
+    </div>
 
-    <!-- Chapters -->
-    <section class="py-12 lg:py-16">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold mb-8">Nội dung</h2>
-        <div class="space-y-4">
-          {hub.data.chapters.map((chapter, index) => (
-            <div class="bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl p-5 hover:border-purple-500/30 transition-colors">
-              <div class="flex items-start gap-4">
-                <span class="w-10 h-10 bg-purple-500/10 text-purple-500 rounded-lg flex items-center justify-center font-bold flex-shrink-0">
-                  {index + 1}
-                </span>
-                <div class="flex-1">
-                  <h3 class="font-semibold text-lg mb-1">{chapter.title}</h3>
-                  <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">{chapter.excerpt}</p>
-                  <span class="text-xs text-gray-500">⏱️ {chapter.duration}</span>
+    <!-- Hero -->
+    <section class="py-12 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <!-- Main Content -->
+          <div class="lg:col-span-7">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-5xl">{hub.data.icon}</span>
+              <span class="px-3 py-1 bg-purple-500 text-white text-xs font-semibold rounded-full">
+                HUB
+              </span>
+            </div>
+
+            <h1 class="text-3xl lg:text-4xl font-bold mb-4">{hub.data.title}</h1>
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+              {hub.data.description}
+            </p>
+
+            <!-- Stats -->
+            <div class="flex flex-wrap gap-6 mb-8 pb-8 border-b border-gray-200 dark:border-white/10">
+              <div class="flex items-center gap-2 text-sm text-gray-500">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span>{chaptersCount} chương</span>
+              </div>
+              {hub.data.totalReadingTime && (
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>{hub.data.totalReadingTime}</span>
+                </div>
+              )}
+              <div class="flex items-center gap-2 text-sm text-gray-500">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                </svg>
+                <span>Miễn phí</span>
+              </div>
+            </div>
+
+            <!-- Chapters -->
+            <h3 class="font-bold mb-4 text-lg">Nội dung học tập</h3>
+            <div class="space-y-3 mb-8">
+              {hub.data.chapters.map((chapter, index) => (
+                <div class="group bg-gray-50 dark:bg-charcoal-light/30 border border-gray-200 dark:border-white/5 rounded-xl p-4 hover:border-purple-500/50 hover:bg-purple-50/50 dark:hover:bg-purple-500/5 transition-all cursor-pointer">
+                  <div class="flex items-start gap-4">
+                    <span class="w-10 h-10 bg-purple-500/10 text-purple-500 group-hover:bg-purple-500 group-hover:text-white rounded-lg flex items-center justify-center font-bold flex-shrink-0 transition-colors">
+                      {index + 1}
+                    </span>
+                    <div class="flex-1 min-w-0">
+                      <h4 class="font-semibold mb-1 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">{chapter.title}</h4>
+                      <p class="text-gray-600 dark:text-gray-400 text-sm line-clamp-2">{chapter.excerpt}</p>
+                      <span class="inline-flex items-center gap-1 text-xs text-gray-500 mt-2">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        {chapter.duration}
+                      </span>
+                    </div>
+                    <svg class="w-5 h-5 text-gray-400 group-hover:text-purple-500 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <!-- CTA Button -->
+            <a
+              href="#start-learning"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-semibold rounded-xl transition-colors btn-glow-purple"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Bắt đầu học ngay
+            </a>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="lg:col-span-5">
+            <div class="bg-white dark:bg-charcoal border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-xl sticky top-24">
+              {hub.data.featuredImage && (
+                <div class="aspect-video overflow-hidden">
+                  <img
+                    src={hub.data.featuredImage}
+                    alt={hub.data.title}
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+
+              <div class="p-6">
+                <div class="text-center mb-6">
+                  <span class="text-3xl font-bold text-green-600">Miễn phí</span>
+                  <p class="text-sm text-gray-500 mt-1">Truy cập không giới hạn</p>
+                </div>
+
+                <a
+                  href="#start-learning"
+                  class="block w-full py-4 bg-purple-500 hover:bg-purple-600 text-white font-semibold rounded-xl text-center transition-all btn-glow-purple mb-4"
+                >
+                  Bắt đầu học
+                </a>
+
+                <div class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{chaptersCount} chương học chi tiết</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Cập nhật nội dung liên tục</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Tài liệu đi kèm miễn phí</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Hỗ trợ qua Zalo</span>
+                  </div>
                 </div>
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Content -->
-    <section class="py-12 lg:py-16 bg-gray-50 dark:bg-charcoal-light/30">
+    <section id="start-learning" class="py-12 lg:py-16 bg-gray-50 dark:bg-charcoal-light/30">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-bv-red">
+        <div id="hub-content" class="prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-purple-600 dark:prose-a:text-purple-400">
           <Content />
         </div>
       </div>
@@ -81,20 +197,118 @@ const { Content } = await render(hub);
     {hub.data.leadMagnet && (
       <section class="py-12 lg:py-16">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-2xl p-8 text-center">
-            <h3 class="text-xl font-bold mb-2">{hub.data.leadMagnet.title}</h3>
-            <p class="text-gray-600 dark:text-gray-400 mb-6">{hub.data.leadMagnet.description}</p>
-            <a
-              href={hub.data.leadMagnet.downloadUrl}
-              class="inline-flex items-center gap-2 px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-semibold rounded-xl transition-colors"
-            >
-              📥 Tải miễn phí
-            </a>
+          <div class="bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-2xl p-8 lg:p-10">
+            <div class="flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
+              <div class="flex-shrink-0 w-20 h-20 bg-purple-500/20 rounded-2xl flex items-center justify-center">
+                <svg class="w-10 h-10 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <div class="flex-1 text-center lg:text-left">
+                <h3 class="text-xl font-bold mb-2">{hub.data.leadMagnet.title}</h3>
+                <p class="text-gray-600 dark:text-gray-400">{hub.data.leadMagnet.description}</p>
+              </div>
+              <a
+                href={hub.data.leadMagnet.downloadUrl}
+                class="inline-flex items-center gap-2 px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-semibold rounded-xl transition-colors flex-shrink-0"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Tải miễn phí
+              </a>
+            </div>
           </div>
         </div>
       </section>
     )}
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-br from-purple-600 to-pink-500">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+        <div class="text-5xl mb-4">{hub.data.icon}</div>
+        <h2 class="text-2xl lg:text-3xl font-bold mb-4">
+          Sẵn sàng nâng cao kiến thức?
+        </h2>
+        <p class="text-white/80 mb-8 max-w-xl mx-auto">
+          Bắt đầu hành trình học tập của bạn với {hub.data.title}
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="#start-learning"
+            class="px-8 py-4 bg-white text-purple-600 font-semibold rounded-xl hover:bg-gray-100 transition-all shadow-lg"
+          >
+            Bắt đầu học ngay
+          </a>
+          <a
+            href="https://zalo.me/0963738833"
+            target="_blank"
+            class="px-8 py-4 bg-white/20 text-white font-semibold rounded-xl hover:bg-white/30 transition-all border border-white/30"
+          >
+            Hỏi đáp qua Zalo
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <Footer />
 </BaseLayout>
+
+<style>
+  .btn-glow-purple {
+    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.25);
+  }
+  .btn-glow-purple:hover {
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35);
+  }
+
+  /* Prose styles */
+  :global(#hub-content h2) {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  :global(#hub-content h3) {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  :global(#hub-content p) {
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+  }
+
+  :global(#hub-content ul),
+  :global(#hub-content ol) {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+  }
+
+  :global(#hub-content li) {
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+  }
+
+  :global(#hub-content code) {
+    background: rgba(168, 85, 247, 0.1);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+  }
+
+  :global(.dark #hub-content code) {
+    background: rgba(168, 85, 247, 0.2);
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
