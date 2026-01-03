@@ -27,6 +27,8 @@ const typeMap: Record<string, { label: string; color: string }> = {
 };
 
 const typeInfo = typeMap[tool.data.type] || { label: tool.data.type, color: "gray" };
+
+export const prerender = true;
 ---
 
 <BaseLayout

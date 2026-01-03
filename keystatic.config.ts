@@ -10,11 +10,11 @@ export default config({
     },
   },
   collections: {
-    // Blog Posts Collection
+    // Blog Posts Collection - files in src/content/posts/{category}/{slug}.mdoc
     posts: collection({
       label: "Blog Posts",
       slugField: "title",
-      path: "src/content/posts/*",
+      path: "src/content/posts/*/**",
       format: { contentField: "content" },
       schema: {
         title: fields.slug({ name: { label: "Title" } }),

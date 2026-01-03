@@ -34,6 +34,8 @@ const allCaseStudies = await getCollection("case-studies");
 const otherCaseStudies = allCaseStudies
   .filter((cs) => cs.slug !== caseStudy.slug)
   .slice(0, 2);
+
+export const prerender = true;
 ---
 
 <BaseLayout

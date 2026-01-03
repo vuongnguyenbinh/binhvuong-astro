@@ -9,6 +9,8 @@ import { getCollection } from "astro:content";
 
 // Get all hubs
 const hubs = await getCollection("hubs");
+
+export const prerender = true;
 ---
 
 <BaseLayout

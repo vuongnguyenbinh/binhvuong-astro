@@ -62,6 +62,8 @@ const posts = allPosts
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
 
 const categories = [...new Set(allPosts.map((post) => post.data.category))];
+
+export const prerender = true;
 ---
 
 <BaseLayout

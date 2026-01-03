@@ -27,6 +27,8 @@ function formatPrice(price: number): string {
 const discount = course.data.originalPrice
   ? Math.round((1 - course.data.price / course.data.originalPrice) * 100)
   : 0;
+
+export const prerender = true;
 ---
 
 <BaseLayout

@@ -20,6 +20,8 @@ const { Content } = await render(hub);
 
 // Calculate stats
 const chaptersCount = hub.data.chapters?.length || 0;
+
+export const prerender = true;
 ---
 
 <BaseLayout

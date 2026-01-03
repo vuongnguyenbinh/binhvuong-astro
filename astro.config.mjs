@@ -19,7 +19,7 @@ export default defineConfig({
     markdoc(),
     keystatic(),
   ],
-  output: "static",
+  output: "server",
   adapter: node({ mode: "standalone" }),
   build: {
     assets: "_assets",
@@ -29,9 +29,10 @@ export default defineConfig({
       cssMinify: true,
     },
   },
-  trailingSlash: "always",
+  trailingSlash: "ignore",
   server: {
     port: 3004,
     host: true,
+    allowedHosts: ["cms.binhvuong.ai.vn"],
   },
 });

@@ -20,6 +20,8 @@ const typeMap: Record<string, { label: string; icon: string }> = {
 
 // Get unique types from tools
 const types = [...new Set(tools.map((tool) => tool.data.type))];
+
+export const prerender = true;
 ---
 
 <BaseLayout

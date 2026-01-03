@@ -38,6 +38,8 @@ const allPosts = await getCollection("posts");
 const relatedPosts = allPosts
   .filter((p) => p.data.category === post.data.category && p.slug !== post.slug)
   .slice(0, 3);
+
+export const prerender = true;
 ---
 
 <BaseLayout
