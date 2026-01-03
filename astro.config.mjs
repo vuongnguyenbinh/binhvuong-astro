@@ -33,6 +33,5 @@ export default defineConfig({
   server: {
     port: 3004,
     host: true,
-    allowedHosts: ["cms.binhvuong.ai.vn"],
   },
 });
