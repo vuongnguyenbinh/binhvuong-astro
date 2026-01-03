@@ -2,6 +2,10 @@
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import alpinejs from "@astrojs/alpinejs";
+import react from "@astrojs/react";
+import markdoc from "@astrojs/markdoc";
+import keystatic from "@keystatic/astro";
+import node from "@astrojs/node";
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,8 +15,12 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     alpinejs(),
+    react(),
+    markdoc(),
+    keystatic(),
   ],
   output: "static",
+  adapter: node({ mode: "standalone" }),
   build: {
     assets: "_assets",
   },
@@ -22,4 +30,8 @@ export default defineConfig({
     },
   },
   trailingSlash: "always",
+  server: {
+    port: 3004,
+    host: true,
+  },
 });
