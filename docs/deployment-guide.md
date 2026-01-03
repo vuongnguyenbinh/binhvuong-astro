@@ -5,10 +5,10 @@
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │  HOME SERVER (cms.binhvuong.ai.vn)                          │
-│  ├── Keystatic CMS (PM2, port 3004)                         │
+│  ├── Keystatic CMS - Local Mode (PM2, port 3004)            │
 │  └── Cloudflare Tunnel → https://cms.binhvuong.ai.vn        │
 └─────────────────┬───────────────────────────────────────────┘
-                  │ Edit content → Commit → Push
+                  │ Edit content → git commit → git push
                   ▼
 ┌─────────────────────────────────────────────────────────────┐
 │  GitHub (vuongnguyenbinh/binhvuongvn)                       │
@@ -40,25 +40,15 @@
 - PM2
 - Cloudflare Tunnel (cloudflared)
 
-### Environment Variables
+### CMS Mode
 
-```bash
-KEYSTATIC_GITHUB_CLIENT_ID=Ov23liSTNVxmhl9xbx3g
-KEYSTATIC_GITHUB_CLIENT_SECRET=<secret>
-KEYSTATIC_SECRET=<random-32-char>
-NODE_ENV=production
-```
+Keystatic runs in **local mode** - no GitHub OAuth required. Content is saved directly to the filesystem.
 
 ### Start CMS
 
 ```bash
 cd /home/binhvuong/projects/binhvuongaiblog
 
-# With environment variables
-KEYSTATIC_GITHUB_CLIENT_ID="..." \
-KEYSTATIC_GITHUB_CLIENT_SECRET="..." \
-KEYSTATIC_SECRET="..." \
-NODE_ENV=production \
 pm2 start "npm run dev -- --port 3004" --name keystatic-cms \
   --cwd /home/binhvuong/projects/binhvuongaiblog
 
@@ -67,7 +57,7 @@ pm2 save
 
 ### Cloudflare Tunnel Config
 
-Location: `~/.cloudflared/config.yml` or `/etc/cloudflared/config.yml`
+Location: `/etc/cloudflared/config.yml`
 
 ```yaml
 tunnel: <tunnel-id>
@@ -192,24 +182,12 @@ npm install
 npm run build
 ```
 
-### Manual Deploy
-
-```bash
-ssh -i ~/.ssh/vps_binhvuong root@103.97.125.186 \
-  'bash /root/apps/webhook/deploy-blog.sh'
-```
-
 ## GitHub Configuration
 
 ### Repository
 
 - URL: https://github.com/vuongnguyenbinh/binhvuongvn
 - Branch: master
-
-### OAuth App (for CMS)
-
-- Client ID: `Ov23liSTNVxmhl9xbx3g`
-- Callback URL: `https://cms.binhvuong.ai.vn/api/keystatic/github/oauth/callback`
 
 ### Deploy Key
 
@@ -225,23 +203,32 @@ ssh -i ~/.ssh/vps_binhvuong root@103.97.125.186 \
 
 ## Workflow
 
-### Content Editing Flow
+### Content Editing Flow (Local Mode)
 
 1. Access CMS at https://cms.binhvuong.ai.vn/keystatic
-2. Login with GitHub OAuth
-3. Create/edit content
-4. Save changes (commits to GitHub)
-5. Push triggers webhook
-6. VPS auto-deploys
-7. Site updated at https://binhvuong.vn
+2. Create/edit content (no login required)
+3. Changes saved to local filesystem
+4. Push changes to trigger deploy:
+   ```bash
+   cd /home/binhvuong/projects/binhvuongaiblog
+   git add .
+   git commit -m "content: update blog post"
+   git push binhvuongvn master
+   ```
+5. GitHub webhook triggers VPS auto-deploy
+6. Site updated at https://binhvuong.vn
+
+### Quick Deploy Command
+
+```bash
+# One-liner to commit and push all changes
+git add . && git commit -m "content: update" && git push binhvuongvn master
+```
 
 ### Manual Deployment
 
 ```bash
-# From home server
-git push binhvuongvn master
-
-# Or trigger manually on VPS
+# Trigger deploy manually on VPS
 ssh -i ~/.ssh/vps_binhvuong root@103.97.125.186 \
   'bash /root/apps/webhook/deploy-blog.sh'
 ```
