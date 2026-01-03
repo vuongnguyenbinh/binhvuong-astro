@@ -8,7 +8,7 @@ import SearchDropdown from "./SearchDropdown.astro";
 
 <header
   class="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-charcoal/80 border-b border-gray-200 dark:border-white/5"
-  x-data="{ mobileMenuOpen: false }"
+  x-data="{ mobileMenuOpen: false, mobileSearchOpen: false }"
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 lg:h-20">
@@ -146,10 +146,21 @@ import SearchDropdown from "./SearchDropdown.astro";
 
       <!-- Header Actions -->
       <div class="flex items-center gap-3">
-        <!-- Search -->
+        <!-- Desktop Search -->
         <div class="hidden md:block">
           <SearchDropdown />
         </div>
+
+        <!-- Mobile Search Button -->
+        <button
+          @click="mobileSearchOpen = true"
+          class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:text-bv-red transition-colors"
+          aria-label="Tìm kiếm"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
 
         <!-- Theme Toggle -->
         <button
@@ -257,8 +268,176 @@ import SearchDropdown from "./SearchDropdown.astro";
       </div>
     </div>
   </div>
+
+  <!-- Mobile Search Overlay -->
+  <div
+    x-show="mobileSearchOpen"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    x-cloak
+    @keydown.escape.window="mobileSearchOpen = false"
+    class="fixed inset-0 z-[100] bg-white dark:bg-charcoal"
+    x-data="mobileSearch()"
+  >
+    <!-- Search Header -->
+    <div class="flex items-center gap-3 p-4 border-b border-gray-200 dark:border-white/10">
+      <div class="flex-1 flex items-center gap-3 px-4 py-3 bg-gray-100 dark:bg-white/5 rounded-xl">
+        <svg class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input
+          type="text"
+          x-model="query"
+          @input.debounce.200ms="search()"
+          x-ref="mobileSearchInput"
+          x-init="$nextTick(() => $refs.mobileSearchInput.focus())"
+          placeholder="Tìm kiếm bài viết..."
+          class="flex-1 bg-transparent border-none outline-none text-base text-gray-900 dark:text-white placeholder-gray-400"
+          autocomplete="off"
+        />
+        <svg x-show="isLoading" x-cloak class="w-5 h-5 text-bv-red animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+        </svg>
+      </div>
+      <button
+        @click="mobileSearchOpen = false"
+        class="px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400"
+      >
+        Hủy
+      </button>
+    </div>
+
+    <!-- Search Results -->
+    <div class="overflow-y-auto" style="height: calc(100vh - 73px);">
+      <!-- Results List -->
+      <div x-show="results.length > 0" class="divide-y divide-gray-100 dark:divide-white/5">
+        <template x-for="result in results" :key="result.id">
+          <a
+            :href="result.url"
+            @click="mobileSearchOpen = false"
+            class="block px-4 py-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+          >
+            <div class="flex items-center gap-2 mb-1">
+              <span
+                class="px-2 py-0.5 text-[10px] font-semibold uppercase rounded"
+                :class="getTypeBadgeClass(result.meta?.type)"
+                x-text="getTypeLabel(result.meta?.type)"
+              ></span>
+            </div>
+            <h4 class="font-semibold text-gray-900 dark:text-white mb-1" x-text="result.meta?.title || 'Untitled'"></h4>
+            <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-2" x-html="result.excerpt"></p>
+          </a>
+        </template>
+      </div>
+
+      <!-- No Results -->
+      <div x-show="results.length === 0 && query.length >= 2 && !isLoading" class="px-4 py-16 text-center">
+        <svg class="w-16 h-16 mx-auto text-gray-300 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p class="text-gray-500 dark:text-gray-400">Không tìm thấy kết quả</p>
+        <p class="text-sm text-gray-400 mt-1">Thử từ khóa khác</p>
+      </div>
+
+      <!-- Initial State -->
+      <div x-show="query.length < 2 && !isLoading" class="px-4 py-16 text-center">
+        <svg class="w-16 h-16 mx-auto text-gray-300 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <p class="text-gray-500 dark:text-gray-400">Nhập từ khóa để tìm kiếm</p>
+        <p class="text-sm text-gray-400 mt-1">Blog, khóa học, công cụ...</p>
+      </div>
+    </div>
+  </div>
 </header>
+
+<script is:inline>
+  // Mobile Search Alpine.js component
+  let pagefindMobile = null;
+
+  async function loadPagefindMobile() {
+    if (pagefindMobile) return pagefindMobile;
+    try {
+      pagefindMobile = await import('/pagefind/pagefind.js');
+      await pagefindMobile.init();
+      return pagefindMobile;
+    } catch (e) {
+      console.warn('Pagefind not loaded:', e);
+      return null;
+    }
+  }
+
+  document.addEventListener('alpine:init', () => {
+    window.Alpine.data('mobileSearch', () => ({
+      query: '',
+      results: [],
+      isLoading: false,
+
+      async search() {
+        if (this.query.length < 2) {
+          this.results = [];
+          return;
+        }
+
+        this.isLoading = true;
+
+        try {
+          const pf = await loadPagefindMobile();
+          if (!pf) {
+            this.isLoading = false;
+            return;
+          }
+
+          const search = await pf.search(this.query);
+          const results = await Promise.all(
+            search.results.slice(0, 10).map((r) => r.data())
+          );
+
+          this.results = results;
+        } catch (e) {
+          console.error('Search error:', e);
+        } finally {
+          this.isLoading = false;
+        }
+      },
+
+      getTypeBadgeClass(type) {
+        const classes = {
+          'blog': 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400',
+          'course': 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400',
+          'tool': 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400',
+          'case-study': 'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400',
+          'hub': 'bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-400',
+        };
+        return classes[type] || 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-400';
+      },
+
+      getTypeLabel(type) {
+        const labels = {
+          'blog': 'Blog',
+          'course': 'Khóa học',
+          'tool': 'Tool',
+          'case-study': 'Case Study',
+          'hub': 'Hub',
+        };
+        return labels[type] || type || 'Bài viết';
+      },
+    }));
+  });
+</script>
 
 <style>
   [x-cloak] { display: none !important; }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 </style>
