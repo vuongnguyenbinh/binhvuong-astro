@@ -1,0 +1,30 @@
+---
+interface Props {
+  color?: 'red' | 'blue' | 'green' | 'purple' | 'yellow' | 'orange' | 'pink';
+  size?: 'sm' | 'md';
+  class?: string;
+}
+
+const { color = 'red', size = 'md', class: className = '' } = Astro.props;
+
+const sizeClasses = {
+  sm: 'px-2 py-0.5 text-xs',
+  md: 'px-3 py-1 text-xs',
+};
+
+const colorClasses = {
+  red: 'bg-bv-red/10 text-bv-red',
+  blue: 'bg-blue-500/10 text-blue-500',
+  green: 'bg-green-500/10 text-green-500',
+  purple: 'bg-purple-500/10 text-purple-500',
+  yellow: 'bg-yellow-500/10 text-yellow-600',
+  orange: 'bg-orange-500/10 text-orange-500',
+  pink: 'bg-pink-500/10 text-pink-500',
+};
+
+const classes = ['inline-block font-semibold rounded-full uppercase tracking-wide', sizeClasses[size], colorClasses[color], className].join(' ');
+---
+
+<span class={classes}>
+  <slot />
+</span>

@@ -1,0 +1,54 @@
+---
+interface Props {
+  variant?: 'primary' | 'ghost' | 'secondary';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  type?: 'button' | 'submit';
+  class?: string;
+  disabled?: boolean;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  class: className = '',
+  disabled = false,
+} = Astro.props;
+
+const baseClasses = 'inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all';
+
+const sizeClasses = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-6 py-3',
+  lg: 'px-8 py-4',
+};
+
+const variantClasses = {
+  primary: 'bg-bv-red hover:bg-bv-red-hover text-white btn-glow',
+  ghost: 'border border-gray-300 dark:border-white/20 text-gray-700 dark:text-white hover:border-bv-red hover:text-bv-red',
+  secondary: 'bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-white hover:bg-gray-200 dark:hover:bg-white/20',
+};
+
+const classes = [baseClasses, sizeClasses[size], variantClasses[variant], className].join(' ');
+---
+
+{href ? (
+  <a href={href} class={classes}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes} disabled={disabled}>
+    <slot />
+  </button>
+)}
+
+<style>
+  .btn-glow {
+    box-shadow: 0 4px 14px rgba(218, 37, 29, 0.25);
+  }
+  .btn-glow:hover {
+    box-shadow: 0 6px 20px rgba(218, 37, 29, 0.35);
+  }
+</style>

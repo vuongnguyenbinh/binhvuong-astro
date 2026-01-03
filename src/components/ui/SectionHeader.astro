@@ -1,0 +1,37 @@
+---
+interface Props {
+  tag?: string;
+  tagColor?: 'red' | 'blue' | 'green' | 'purple' | 'yellow' | 'orange';
+  title: string;
+  description?: string;
+  centered?: boolean;
+  class?: string;
+}
+
+const {
+  tag,
+  tagColor = 'red',
+  title,
+  description,
+  centered = true,
+  class: className = '',
+} = Astro.props;
+
+import Badge from './Badge.astro';
+
+const wrapperClasses = centered ? 'text-center mb-12' : 'mb-10';
+---
+
+<div class:list={[wrapperClasses, className]}>
+  {tag && (
+    <Badge color={tagColor} class="mb-3">
+      {tag}
+    </Badge>
+  )}
+  <h2 class="text-2xl lg:text-3xl font-bold mb-3">{title}</h2>
+  {description && (
+    <p class:list={['text-gray-600 dark:text-gray-400', centered && 'max-w-2xl mx-auto']}>
+      {description}
+    </p>
+  )}
+</div>
