@@ -1,6 +1,6 @@
 ---
 /**
- * Tool Detail Page - Display tool information
+ * Tool Detail Page - Display tool information with features and screenshots
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/global/Header.astro";
@@ -17,6 +17,16 @@ export async function getStaticPaths() {
 
 const { tool } = Astro.props;
 const { Content } = await render(tool);
+
+// Type mapping
+const typeMap: Record<string, { label: string; color: string }> = {
+  extensions: { label: "Extension", color: "blue" },
+  crm: { label: "CRM & Business", color: "purple" },
+  seo: { label: "SEO", color: "green" },
+  productivity: { label: "Productivity", color: "orange" },
+};
+
+const typeInfo = typeMap[tool.data.type] || { label: tool.data.type, color: "gray" };
 ---
 
 <BaseLayout
@@ -27,56 +37,163 @@ const { Content } = await render(tool);
   <Header />
 
   <main class="min-h-screen bg-white dark:bg-charcoal">
+    <!-- Breadcrumb -->
+    <div class="bg-gray-50 dark:bg-charcoal-light border-b border-gray-200 dark:border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <nav class="flex items-center gap-2 text-sm">
+          <a href="/" class="text-gray-500 hover:text-bv-red transition-colors">Trang chủ</a>
+          <span class="text-gray-400">/</span>
+          <a href="/tools/" class="text-gray-500 hover:text-bv-red transition-colors">Tools</a>
+          <span class="text-gray-400">/</span>
+          <span class="text-gray-700 dark:text-gray-300 truncate max-w-[200px]">{tool.data.title}</span>
+        </nav>
+      </div>
+    </div>
+
     <!-- Hero -->
-    <section class="bg-gradient-hero py-12 lg:py-20">
+    <section class="py-12 lg:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <!-- Main Content -->
+          <div class="lg:col-span-7">
             <div class="flex items-center gap-3 mb-4">
-              <span class="text-4xl">{tool.data.icon}</span>
-              {tool.data.pricing?.isFree ? (
-                <span class="px-3 py-1 bg-green-500 text-white text-xs font-semibold rounded-full">FREE</span>
-              ) : (
-                <span class="px-3 py-1 bg-purple-500 text-white text-xs font-semibold rounded-full">PREMIUM</span>
-              )}
+              <span class="text-5xl">{tool.data.icon}</span>
+              <div class="flex gap-2">
+                {tool.data.pricing?.isFree ? (
+                  <span class="px-3 py-1 bg-green-500 text-white text-xs font-semibold rounded-full">FREE</span>
+                ) : (
+                  <span class="px-3 py-1 bg-purple-500 text-white text-xs font-semibold rounded-full">PREMIUM</span>
+                )}
+                <span class={`px-3 py-1 bg-${typeInfo.color}-100 dark:bg-${typeInfo.color}-900/30 text-${typeInfo.color}-700 dark:text-${typeInfo.color}-400 text-xs font-semibold rounded-full`}>
+                  {typeInfo.label}
+                </span>
+              </div>
             </div>
+
             <h1 class="text-3xl lg:text-4xl font-bold mb-4">{tool.data.title}</h1>
-            <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
               {tool.data.description}
             </p>
 
+            <!-- Stats -->
+            <div class="flex flex-wrap gap-6 mb-8 pb-8 border-b border-gray-200 dark:border-white/10">
+              {tool.data.installs && (
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  <span>{tool.data.installs} cài đặt</span>
+                </div>
+              )}
+              <div class="flex items-center gap-2">
+                <div class="flex text-yellow-400 text-sm">★★★★★</div>
+                <span class="text-sm text-gray-500">5.0</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm text-gray-500">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Cập nhật thường xuyên</span>
+              </div>
+            </div>
+
             <!-- Features -->
+            <h3 class="font-bold mb-4">Tính năng chính</h3>
             <ul class="space-y-3 mb-8">
               {tool.data.features.map((feature) => (
-                <li class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
-                  <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <li class="flex items-start gap-3 text-gray-700 dark:text-gray-300">
+                  <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                   </svg>
-                  {feature}
+                  <span>{feature}</span>
                 </li>
               ))}
             </ul>
 
-            {tool.data.demoUrl && (
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap gap-4">
+              {tool.data.demoUrl && (
+                <a
+                  href={tool.data.demoUrl}
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-2 px-6 py-3 bg-bv-red hover:bg-bv-red-hover text-white font-semibold rounded-xl transition-colors btn-glow"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Dùng thử ngay
+                </a>
+              )}
               <a
-                href={tool.data.demoUrl}
+                href="https://zalo.me/0963738833"
                 target="_blank"
-                rel="noopener"
-                class="inline-flex items-center gap-2 px-6 py-3 bg-bv-red hover:bg-bv-red-hover text-white font-semibold rounded-xl transition-colors"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-gray-700 dark:text-white font-semibold rounded-xl transition-colors"
               >
-                Dùng thử ngay →
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+                Liên hệ tư vấn
               </a>
-            )}
+            </div>
           </div>
 
-          <!-- Screenshot -->
-          <div class="relative">
-            <div class="aspect-video rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 shadow-xl">
-              <img
-                src={tool.data.featuredImage}
-                alt={tool.data.title}
-                class="w-full h-full object-cover"
-              />
+          <!-- Screenshot Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white dark:bg-charcoal border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-xl sticky top-24">
+              <div class="aspect-video overflow-hidden">
+                <img
+                  src={tool.data.featuredImage}
+                  alt={tool.data.title}
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div class="p-6">
+                <!-- Pricing -->
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    {tool.data.pricing?.isFree ? (
+                      <span class="text-2xl font-bold text-green-600">Miễn phí</span>
+                    ) : (
+                      <span class="text-2xl font-bold text-bv-red">{tool.data.pricing?.price}</span>
+                    )}
+                  </div>
+                </div>
+
+                {tool.data.demoUrl && (
+                  <a
+                    href={tool.data.demoUrl}
+                    target="_blank"
+                    rel="noopener"
+                    class="block w-full py-4 bg-bv-red hover:bg-bv-red-hover text-white font-semibold rounded-xl text-center transition-all btn-glow mb-4"
+                  >
+                    {tool.data.pricing?.isFree ? "Cài đặt miễn phí" : "Mua ngay"}
+                  </a>
+                )}
+
+                <div class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    <span>An toàn & bảo mật</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>Cập nhật miễn phí</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <span>Hỗ trợ kỹ thuật</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -89,9 +206,9 @@ const { Content } = await render(tool);
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 class="text-2xl font-bold mb-8">Screenshots</h2>
           <div class="grid md:grid-cols-2 gap-6">
-            {tool.data.screenshots.map((screenshot) => (
-              <div class="aspect-video rounded-xl overflow-hidden border border-gray-200 dark:border-white/10">
-                <img src={screenshot} alt="Screenshot" class="w-full h-full object-cover" />
+            {tool.data.screenshots.map((screenshot, index) => (
+              <div class="aspect-video rounded-xl overflow-hidden border border-gray-200 dark:border-white/10 shadow-lg hover:shadow-xl transition-shadow">
+                <img src={screenshot} alt={`Screenshot ${index + 1}`} class="w-full h-full object-cover" />
               </div>
             ))}
           </div>
@@ -102,8 +219,40 @@ const { Content } = await render(tool);
     <!-- Content -->
     <section class="py-12 lg:py-16">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-bv-red">
+        <div id="tool-content" class="prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-bv-red">
           <Content />
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-br from-bv-red to-orange-500">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+        <div class="text-5xl mb-4">{tool.data.icon}</div>
+        <h2 class="text-2xl lg:text-3xl font-bold mb-4">
+          Bắt đầu sử dụng {tool.data.title}
+        </h2>
+        <p class="text-white/80 mb-8 max-w-xl mx-auto">
+          {tool.data.pricing?.isFree ? "Hoàn toàn miễn phí, không cần thẻ tín dụng" : "Nâng cao hiệu suất làm việc của bạn ngay hôm nay"}
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          {tool.data.demoUrl && (
+            <a
+              href={tool.data.demoUrl}
+              target="_blank"
+              rel="noopener"
+              class="px-8 py-4 bg-white text-bv-red font-semibold rounded-xl hover:bg-gray-100 transition-all shadow-lg"
+            >
+              {tool.data.pricing?.isFree ? "Cài đặt miễn phí" : "Mua ngay"}
+            </a>
+          )}
+          <a
+            href="https://zalo.me/0963738833"
+            target="_blank"
+            class="px-8 py-4 bg-white/20 text-white font-semibold rounded-xl hover:bg-white/30 transition-all border border-white/30"
+          >
+            Tư vấn qua Zalo
+          </a>
         </div>
       </div>
     </section>
@@ -111,3 +260,54 @@ const { Content } = await render(tool);
 
   <Footer />
 </BaseLayout>
+
+<style>
+  .btn-glow {
+    box-shadow: 0 4px 14px rgba(218, 37, 29, 0.25);
+  }
+  .btn-glow:hover {
+    box-shadow: 0 6px 20px rgba(218, 37, 29, 0.35);
+  }
+
+  /* Prose styles */
+  :global(#tool-content h2) {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  :global(#tool-content h3) {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  :global(#tool-content p) {
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+  }
+
+  :global(#tool-content ul),
+  :global(#tool-content ol) {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+  }
+
+  :global(#tool-content li) {
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+  }
+
+  :global(#tool-content code) {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+  }
+
+  :global(.dark #tool-content code) {
+    background: rgba(255, 255, 255, 0.1);
+  }
+</style>
