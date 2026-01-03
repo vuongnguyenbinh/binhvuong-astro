@@ -21,7 +21,7 @@ git reset --hard origin/$BRANCH
 
 # Install dependencies
 echo "Installing dependencies..."
-npm ci --production=false
+npm install
 
 # Build static site
 echo "Building static site..."
