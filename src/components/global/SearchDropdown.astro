@@ -111,16 +111,19 @@
 <script is:inline>
   // Load Pagefind dynamically
   let pagefind = null;
+  let pagefindReady = false;
 
   async function loadPagefind() {
-    if (pagefind) return pagefind;
+    if (pagefind && pagefindReady) return pagefind;
     try {
-      // @ts-ignore - Pagefind is generated at build time
+      // Dynamic import of Pagefind
       pagefind = await import('/pagefind/pagefind.js');
+      // Init loads dependencies - must complete before search
       await pagefind.init();
+      pagefindReady = true;
       return pagefind;
     } catch (e) {
-      console.warn('Pagefind not loaded:', e);
+      console.error('Pagefind failed to load:', e);
       return null;
     }
   }

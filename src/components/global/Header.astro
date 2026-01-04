@@ -359,15 +359,17 @@ import SearchDropdown from "./SearchDropdown.astro";
 <script is:inline>
   // Mobile Search Alpine.js component
   let pagefindMobile = null;
+  let pagefindMobileReady = false;
 
   async function loadPagefindMobile() {
-    if (pagefindMobile) return pagefindMobile;
+    if (pagefindMobile && pagefindMobileReady) return pagefindMobile;
     try {
       pagefindMobile = await import('/pagefind/pagefind.js');
       await pagefindMobile.init();
+      pagefindMobileReady = true;
       return pagefindMobile;
     } catch (e) {
-      console.warn('Pagefind not loaded:', e);
+      console.error('Pagefind mobile failed to load:', e);
       return null;
     }
   }
