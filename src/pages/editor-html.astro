@@ -12,7 +12,7 @@ export const prerender = true;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bình Vương - Landing Page Editor</title>
-    <link rel="icon" href="https://binhvuong.vn/wp-content/uploads/2025/10/BinhvuongAImarketingdedang.webp">
+    <link rel="icon" href="https://binhvuong.vn/iconbinhvuong.png">
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,57 +87,72 @@ export const prerender = true;
         .upload-screen.hidden { display: none; }
 
         .upload-logo {
-            height: 48px;
+            height: 64px;
             margin-bottom: 24px;
+            border-radius: 50%;
         }
 
         .upload-title {
-            font-size: 28px;
-            font-weight: 700;
+            font-size: 32px;
+            font-weight: 800;
             margin-bottom: 8px;
             letter-spacing: -0.02em;
         }
         .upload-subtitle {
             color: var(--gray);
             margin-bottom: 32px;
-            font-size: 15px;
+            font-size: 16px;
         }
+        body.dark .upload-subtitle { color: #9ca3af; }
         .upload-box {
-            width: 480px;
+            width: 520px;
+            max-width: 90vw;
             padding: 48px 40px;
             background: var(--white);
             border: 2px dashed #d1d5db;
-            border-radius: var(--border-radius);
+            border-radius: 16px;
             text-align: center;
             cursor: pointer;
             transition: var(--transition);
         }
+        body.dark .upload-box {
+            background: var(--box-dark);
+            border-color: #3f3f46;
+        }
         .upload-box:hover, .upload-box.dragover {
             border-color: var(--red);
             background: rgba(218,37,29,0.03);
+            box-shadow: 0 8px 32px rgba(218,37,29,0.15);
         }
-        .upload-icon { font-size: 40px; margin-bottom: 16px; }
-        .upload-box h2 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
-        .upload-box p { color: var(--gray); font-size: 14px; margin-bottom: 20px; }
+        body.dark .upload-box:hover, body.dark .upload-box.dragover {
+            background: rgba(218,37,29,0.08);
+        }
+        .upload-icon { font-size: 48px; margin-bottom: 16px; }
+        .upload-box h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+        body.dark .upload-box h2 { color: var(--neutral); }
+        .upload-box p { color: var(--gray); font-size: 14px; margin-bottom: 24px; }
+        body.dark .upload-box p { color: #9ca3af; }
         .upload-box input { display: none; }
         .upload-btn {
-            padding: 12px 28px;
+            padding: 14px 32px;
             background: var(--red);
             color: var(--white);
             border: none;
-            border-radius: var(--border-radius);
-            font-size: 14px;
+            border-radius: 12px;
+            font-size: 15px;
             font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
         }
-        .upload-btn:hover { background: #c41f18; transform: scale(1.02); }
+        .upload-btn:hover { background: #c41f18; transform: scale(1.02); box-shadow: 0 4px 16px rgba(218,37,29,0.3); }
 
         .upload-hint {
-            margin-top: 20px;
-            font-size: 12px;
+            margin-top: 24px;
+            font-size: 13px;
             color: var(--gray);
         }
+        body.dark .upload-hint { color: #9ca3af; }
+        .upload-hint strong { color: var(--red); }
 
         /* ===== EDITOR LAYOUT ===== */
         .editor-wrapper {
@@ -164,7 +179,8 @@ export const prerender = true;
             gap: 12px;
         }
         .logo-img {
-            height: 28px;
+            height: 32px;
+            border-radius: 50%;
         }
         .logo-text {
             font-weight: 700;
@@ -209,25 +225,26 @@ export const prerender = true;
 
         .btn {
             padding: 8px 14px;
-            border-radius: var(--border-radius);
+            border-radius: 10px;
             font-weight: 500;
-            font-size: 12px;
+            font-size: 13px;
             cursor: pointer;
             border: 1px solid #e5e7eb;
-            background: transparent;
+            background: var(--white);
             color: var(--charcoal);
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             transition: var(--transition);
         }
-        .btn:hover { border-color: var(--red); color: var(--red); }
+        body.dark .btn { background: transparent; }
+        .btn:hover { border-color: var(--red); color: var(--red); background: rgba(218,37,29,0.05); }
         .btn-primary {
             background: var(--red);
             border-color: var(--red);
             color: var(--white);
         }
-        .btn-primary:hover { background: #c41f18; color: var(--white); }
+        .btn-primary:hover { background: #c41f18; color: var(--white); box-shadow: 0 4px 12px rgba(218,37,29,0.25); }
 
         .theme-toggle {
             padding: 8px;
@@ -393,12 +410,16 @@ export const prerender = true;
 
         .canvas-frame {
             background: var(--white);
-            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
-            border-radius: var(--border-radius);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            border-radius: 12px;
             transition: width 0.3s ease;
             height: 100%;
             position: relative;
             overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        body.dark .canvas-frame {
+            border-color: rgba(255,255,255,0.05);
         }
         .canvas-frame iframe { width: 100%; height: 100%; border: none; }
         .canvas-frame.desktop { width: 100%; }
@@ -885,7 +906,7 @@ export const prerender = true;
 <body class="dark">
     <!-- UPLOAD SCREEN -->
     <div class="upload-screen" id="uploadScreen">
-        <img src="https://binhvuong.vn/wp-content/uploads/2025/10/BinhvuongAImarketingdedang.webp" alt="Logo" class="upload-logo">
+        <img src="https://binhvuong.vn/iconbinhvuong.png" alt="Logo" class="upload-logo">
         <div class="upload-title">Landing Page Editor</div>
         <div class="upload-subtitle">Chỉnh sửa trực quan • Tăng tốc sản xuất landing page</div>
 
@@ -913,7 +934,7 @@ export const prerender = true;
         <!-- Top Bar -->
         <div class="top-bar">
             <div class="logo-area">
-                <img src="https://binhvuong.vn/wp-content/uploads/2025/10/BinhvuongAImarketingdedang.webp" alt="Logo" class="logo-img">
+                <img src="https://binhvuong.vn/iconbinhvuong.png" alt="Logo" class="logo-img">
                 <span class="logo-text">LP Editor</span>
             </div>
 
