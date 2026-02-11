@@ -1224,6 +1224,16 @@ p {
   margin-bottom: 4px;
 }
 
+.footer-contact a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-contact a:hover {
+  color: var(--bv-red);
+}
+
 .footer-bottom {
   text-align: center;
   padding-top: 24px;
@@ -1233,6 +1243,195 @@ p {
 .footer-bottom p {
   color: rgba(255, 255, 255, 0.4);
   font-size: 14px;
+}
+
+/* =============================================
+   TESTIMONIALS
+   ============================================= */
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.testimonial-card.featured {
+  grid-column: span 2;
+  border-color: rgba(218, 37, 29, 0.3);
+}
+
+.testimonial-stars {
+  color: #fbbf24;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.testimonial-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-gray);
+  font-style: italic;
+  flex: 1;
+}
+
+.testimonial-text strong {
+  color: var(--text-white);
+  font-style: normal;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonial-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-author strong {
+  display: block;
+  font-size: 14px;
+  color: var(--text-white);
+}
+
+.testimonial-author span {
+  font-size: 12px;
+  color: var(--text-gray);
+}
+
+/* =============================================
+   ABOUT ME
+   ============================================= */
+.about-card {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 32px;
+}
+
+.about-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 16px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.about-info h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-white);
+  margin-bottom: 4px;
+}
+
+.about-title {
+  color: var(--bv-red);
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.about-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-highlights li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 14px;
+  color: var(--text-gray);
+}
+
+.about-highlights li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: #34d399;
+  font-weight: 700;
+}
+
+.about-contact .cta-btn {
+  display: inline-block;
+  width: auto;
+  padding: 10px 24px;
+  font-size: 14px;
+}
+
+/* =============================================
+   FAQ
+   ============================================= */
+.faq-list {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: 18px 24px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-white);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 20px;
+  color: var(--text-gray);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  padding: 0 24px 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-gray);
+}
+
+.light-mode .testimonial-card,
+.light-mode .about-card,
+.light-mode .faq-item {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.08);
 }
 
 /* =============================================
@@ -1308,6 +1507,25 @@ p {
 
   .glow-blob {
     display: none;
+  }
+
+  .testimonial-card.featured {
+    grid-column: span 1;
+  }
+
+  .about-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .about-avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .about-highlights li {
+    text-align: left;
   }
 
   /* Tooltip: switch from popup to inline on mobile */

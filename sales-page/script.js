@@ -236,7 +236,7 @@ async function handleFormSubmit(event) {
 
   try {
     // Send webhook
-    await fetch("https://auto.ngay.net/webhook-test/binhvuong2026", {
+    await fetch("https://auto.ngay.net/webhook/binhvuong2026", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
