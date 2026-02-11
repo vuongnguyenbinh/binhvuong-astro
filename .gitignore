@@ -28,3 +28,8 @@ Thumbs.db
 pnpm-lock.yaml
 yarn.lock
 package-lock.json
+
+# WordPress CMS
+cms/.env
+cms/letsencrypt/
+cms/backups/*.sql.gz
