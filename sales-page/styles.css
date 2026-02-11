@@ -1309,6 +1309,38 @@ p {
   .glow-blob {
     display: none;
   }
+
+  /* Tooltip: switch from popup to inline on mobile */
+  .option-tooltip {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 14px;
+    margin-top: 0;
+    transition:
+      max-height 0.3s ease,
+      padding 0.3s ease,
+      margin-top 0.3s ease;
+    border-radius: 6px;
+  }
+
+  .option-tooltip::after {
+    display: none;
+  }
+
+  .price-option:hover .option-tooltip,
+  .price-option.tooltip-bottom:hover .option-tooltip {
+    transform: none;
+  }
+
+  .option-info.expanded + .option-tooltip {
+    max-height: 300px;
+    padding: 10px 14px;
+    margin-top: 8px;
+  }
 }
 
 @media (max-width: 480px) {

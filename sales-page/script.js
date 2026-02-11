@@ -391,6 +391,16 @@ function generateTooltips() {
         const infoIcon = document.createElement("span");
         infoIcon.className = "option-info";
         infoIcon.textContent = "?";
+        // Tap to toggle tooltip on mobile
+        infoIcon.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const wasExpanded = infoIcon.classList.contains("expanded");
+          // Close all other tooltips first
+          document.querySelectorAll(".option-info.expanded").forEach((el) => {
+            el.classList.remove("expanded");
+          });
+          if (!wasExpanded) infoIcon.classList.add("expanded");
+        });
         option.appendChild(infoIcon);
 
         // Create tooltip
